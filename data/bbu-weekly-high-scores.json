@@ -1,7 +1,7 @@
 {
   "season": "2026",
-  "verifiedAt": "2026-11-25T22:38:04.6215595Z",
-  "throughWeek": 11,
+  "verifiedAt": "2026-12-02T16:10:57.9314935Z",
+  "throughWeek": 12,
   "leagueRecordIds": [
     "BBU1",
     "BBU2",
@@ -96,7 +96,7 @@
       "name": "Best Ball Union #15"
     }
   ],
-  "scoreCount": 1650,
+  "scoreCount": 1800,
   "methodology": "Official Sleeper matchup.points; complete 15-room coverage; exact score ties share one $5 weekly award. Verification does not mark payment issued. Current owner identity requires review if ownership changed.",
   "weeks": [
     {
@@ -362,6 +362,30 @@
           "identityBasis": "Current Sleeper roster owner; historical ownership not inferred"
         }
       ]
+    },
+    {
+      "week": 12,
+      "status": "verified",
+      "leagueCount": 15,
+      "teamScoreCount": 150,
+      "highScore": 196.84,
+      "prizePool": 5,
+      "prizePerWinner": 5.0,
+      "paymentStatus": "not-recorded",
+      "winners": [
+        {
+          "week": 12,
+          "leagueRecordId": "BBU15",
+          "sleeperLeagueId": "1400552006992556032",
+          "rosterId": 3,
+          "ownerId": "983473463291711488",
+          "manager": "Kribi",
+          "teamName": "Shinigami",
+          "points": 196.84,
+          "sourceUrl": "https://api.sleeper.app/v1/league/1400552006992556032/matchups/12",
+          "identityBasis": "Current Sleeper roster owner; historical ownership not inferred"
+        }
+      ]
     }
   ],
   "roomHighScores": [
@@ -570,6 +594,25 @@
           "teamName": "mguzz",
           "points": 129.05,
           "sourceUrl": "https://api.sleeper.app/v1/league/1339095209052508160/matchups/11",
+          "identityBasis": "Current Sleeper roster owner; historical ownership not inferred"
+        }
+      ]
+    },
+    {
+      "week": 12,
+      "leagueRecordId": "BBU1",
+      "highScore": 154.92,
+      "winners": [
+        {
+          "week": 12,
+          "leagueRecordId": "BBU1",
+          "sleeperLeagueId": "1339095209052508160",
+          "rosterId": 3,
+          "ownerId": "1254553997973389313",
+          "manager": "jakeejk",
+          "teamName": "jakeejk",
+          "points": 154.92,
+          "sourceUrl": "https://api.sleeper.app/v1/league/1339095209052508160/matchups/12",
           "identityBasis": "Current Sleeper roster owner; historical ownership not inferred"
         }
       ]
@@ -784,6 +827,25 @@
       ]
     },
     {
+      "week": 12,
+      "leagueRecordId": "BBU2",
+      "highScore": 184.67,
+      "winners": [
+        {
+          "week": 12,
+          "leagueRecordId": "BBU2",
+          "sleeperLeagueId": "1339095313704554496",
+          "rosterId": 2,
+          "ownerId": "1254553997973389313",
+          "manager": "jakeejk",
+          "teamName": "jakeejk",
+          "points": 184.67,
+          "sourceUrl": "https://api.sleeper.app/v1/league/1339095313704554496/matchups/12",
+          "identityBasis": "Current Sleeper roster owner; historical ownership not inferred"
+        }
+      ]
+    },
+    {
       "week": 1,
       "leagueRecordId": "BBU3",
       "highScore": 200.29,
@@ -988,6 +1050,25 @@
           "teamName": "DSnyder5",
           "points": 134.65,
           "sourceUrl": "https://api.sleeper.app/v1/league/1339095371091017728/matchups/11",
+          "identityBasis": "Current Sleeper roster owner; historical ownership not inferred"
+        }
+      ]
+    },
+    {
+      "week": 12,
+      "leagueRecordId": "BBU3",
+      "highScore": 181.52,
+      "winners": [
+        {
+          "week": 12,
+          "leagueRecordId": "BBU3",
+          "sleeperLeagueId": "1339095371091017728",
+          "rosterId": 8,
+          "ownerId": "1222026455337156610",
+          "manager": "crossthesea",
+          "teamName": "crossthesea",
+          "points": 181.52,
+          "sourceUrl": "https://api.sleeper.app/v1/league/1339095371091017728/matchups/12",
           "identityBasis": "Current Sleeper roster owner; historical ownership not inferred"
         }
       ]
@@ -1202,6 +1283,25 @@
       ]
     },
     {
+      "week": 12,
+      "leagueRecordId": "BBU4",
+      "highScore": 180.1,
+      "winners": [
+        {
+          "week": 12,
+          "leagueRecordId": "BBU4",
+          "sleeperLeagueId": "1339095416859287552",
+          "rosterId": 5,
+          "ownerId": "1130628508293783552",
+          "manager": "Isurus33",
+          "teamName": "Isurus33",
+          "points": 180.1,
+          "sourceUrl": "https://api.sleeper.app/v1/league/1339095416859287552/matchups/12",
+          "identityBasis": "Current Sleeper roster owner; historical ownership not inferred"
+        }
+      ]
+    },
+    {
       "week": 1,
       "leagueRecordId": "BBU5",
       "highScore": 164.19,
@@ -1406,6 +1506,25 @@
           "teamName": "OmahaaaSet$10",
           "points": 126.96,
           "sourceUrl": "https://api.sleeper.app/v1/league/1339095453291003904/matchups/11",
+          "identityBasis": "Current Sleeper roster owner; historical ownership not inferred"
+        }
+      ]
+    },
+    {
+      "week": 12,
+      "leagueRecordId": "BBU5",
+      "highScore": 149.55,
+      "winners": [
+        {
+          "week": 12,
+          "leagueRecordId": "BBU5",
+          "sleeperLeagueId": "1339095453291003904",
+          "rosterId": 1,
+          "ownerId": "1263107036925665280",
+          "manager": "PickleRick702",
+          "teamName": "PickleRick702",
+          "points": 149.55,
+          "sourceUrl": "https://api.sleeper.app/v1/league/1339095453291003904/matchups/12",
           "identityBasis": "Current Sleeper roster owner; historical ownership not inferred"
         }
       ]
@@ -1620,6 +1739,25 @@
       ]
     },
     {
+      "week": 12,
+      "leagueRecordId": "BBU6",
+      "highScore": 163.24,
+      "winners": [
+        {
+          "week": 12,
+          "leagueRecordId": "BBU6",
+          "sleeperLeagueId": "1362480393130868736",
+          "rosterId": 5,
+          "ownerId": "712531686138646528",
+          "manager": "swampraider",
+          "teamName": "swampraider",
+          "points": 163.24,
+          "sourceUrl": "https://api.sleeper.app/v1/league/1362480393130868736/matchups/12",
+          "identityBasis": "Current Sleeper roster owner; historical ownership not inferred"
+        }
+      ]
+    },
+    {
       "week": 1,
       "leagueRecordId": "BBU7",
       "highScore": 172.66,
@@ -1824,6 +1962,25 @@
           "teamName": "TySegall",
           "points": 134.69,
           "sourceUrl": "https://api.sleeper.app/v1/league/1362480515533242368/matchups/11",
+          "identityBasis": "Current Sleeper roster owner; historical ownership not inferred"
+        }
+      ]
+    },
+    {
+      "week": 12,
+      "leagueRecordId": "BBU7",
+      "highScore": 167.17,
+      "winners": [
+        {
+          "week": 12,
+          "leagueRecordId": "BBU7",
+          "sleeperLeagueId": "1362480515533242368",
+          "rosterId": 8,
+          "ownerId": "969086423548694528",
+          "manager": "digao1",
+          "teamName": "Biebs",
+          "points": 167.17,
+          "sourceUrl": "https://api.sleeper.app/v1/league/1362480515533242368/matchups/12",
           "identityBasis": "Current Sleeper roster owner; historical ownership not inferred"
         }
       ]
@@ -2038,6 +2195,25 @@
       ]
     },
     {
+      "week": 12,
+      "leagueRecordId": "BBU8",
+      "highScore": 154.92,
+      "winners": [
+        {
+          "week": 12,
+          "leagueRecordId": "BBU8",
+          "sleeperLeagueId": "1362480638808064000",
+          "rosterId": 1,
+          "ownerId": "738614393776001024",
+          "manager": "DSnyder5",
+          "teamName": "DSnyder5",
+          "points": 154.92,
+          "sourceUrl": "https://api.sleeper.app/v1/league/1362480638808064000/matchups/12",
+          "identityBasis": "Current Sleeper roster owner; historical ownership not inferred"
+        }
+      ]
+    },
+    {
       "week": 1,
       "leagueRecordId": "BBU9",
       "highScore": 161.4,
@@ -2242,6 +2418,25 @@
           "teamName": "DSnyder5",
           "points": 128.31,
           "sourceUrl": "https://api.sleeper.app/v1/league/1362480857310302208/matchups/11",
+          "identityBasis": "Current Sleeper roster owner; historical ownership not inferred"
+        }
+      ]
+    },
+    {
+      "week": 12,
+      "leagueRecordId": "BBU9",
+      "highScore": 143.87,
+      "winners": [
+        {
+          "week": 12,
+          "leagueRecordId": "BBU9",
+          "sleeperLeagueId": "1362480857310302208",
+          "rosterId": 10,
+          "ownerId": "729164103104495616",
+          "manager": "cokeboy99",
+          "teamName": "cokeboy99",
+          "points": 143.87,
+          "sourceUrl": "https://api.sleeper.app/v1/league/1362480857310302208/matchups/12",
           "identityBasis": "Current Sleeper roster owner; historical ownership not inferred"
         }
       ]
@@ -2456,6 +2651,25 @@
       ]
     },
     {
+      "week": 12,
+      "leagueRecordId": "BBU10",
+      "highScore": 162.04,
+      "winners": [
+        {
+          "week": 12,
+          "leagueRecordId": "BBU10",
+          "sleeperLeagueId": "1362480992765353984",
+          "rosterId": 10,
+          "ownerId": "604903194249736192",
+          "manager": "Imperialsalsa23",
+          "teamName": "Imperialsalsa23",
+          "points": 162.04,
+          "sourceUrl": "https://api.sleeper.app/v1/league/1362480992765353984/matchups/12",
+          "identityBasis": "Current Sleeper roster owner; historical ownership not inferred"
+        }
+      ]
+    },
+    {
       "week": 1,
       "leagueRecordId": "BBU11",
       "highScore": 157.7,
@@ -2660,6 +2874,25 @@
           "teamName": "ChairmenFantasy",
           "points": 133.05,
           "sourceUrl": "https://api.sleeper.app/v1/league/1383933081991278592/matchups/11",
+          "identityBasis": "Current Sleeper roster owner; historical ownership not inferred"
+        }
+      ]
+    },
+    {
+      "week": 12,
+      "leagueRecordId": "BBU11",
+      "highScore": 150.17,
+      "winners": [
+        {
+          "week": 12,
+          "leagueRecordId": "BBU11",
+          "sleeperLeagueId": "1383933081991278592",
+          "rosterId": 1,
+          "ownerId": "1133242089002745856",
+          "manager": "abettertime",
+          "teamName": "abettertime",
+          "points": 150.17,
+          "sourceUrl": "https://api.sleeper.app/v1/league/1383933081991278592/matchups/12",
           "identityBasis": "Current Sleeper roster owner; historical ownership not inferred"
         }
       ]
@@ -2874,6 +3107,25 @@
       ]
     },
     {
+      "week": 12,
+      "leagueRecordId": "BBU12",
+      "highScore": 171.26,
+      "winners": [
+        {
+          "week": 12,
+          "leagueRecordId": "BBU12",
+          "sleeperLeagueId": "1389361694546878464",
+          "rosterId": 4,
+          "ownerId": "729201775764180992",
+          "manager": "BammBamKam",
+          "teamName": "BammBamKam",
+          "points": 171.26,
+          "sourceUrl": "https://api.sleeper.app/v1/league/1389361694546878464/matchups/12",
+          "identityBasis": "Current Sleeper roster owner; historical ownership not inferred"
+        }
+      ]
+    },
+    {
       "week": 1,
       "leagueRecordId": "BBU13",
       "highScore": 175.16,
@@ -3078,6 +3330,25 @@
           "teamName": "Kenxzl",
           "points": 126.33,
           "sourceUrl": "https://api.sleeper.app/v1/league/1392580936901611520/matchups/11",
+          "identityBasis": "Current Sleeper roster owner; historical ownership not inferred"
+        }
+      ]
+    },
+    {
+      "week": 12,
+      "leagueRecordId": "BBU13",
+      "highScore": 151.22,
+      "winners": [
+        {
+          "week": 12,
+          "leagueRecordId": "BBU13",
+          "sleeperLeagueId": "1392580936901611520",
+          "rosterId": 1,
+          "ownerId": "737729629858770944",
+          "manager": "TeamRONQ",
+          "teamName": "TeamRONQ",
+          "points": 151.22,
+          "sourceUrl": "https://api.sleeper.app/v1/league/1392580936901611520/matchups/12",
           "identityBasis": "Current Sleeper roster owner; historical ownership not inferred"
         }
       ]
@@ -3292,6 +3563,25 @@
       ]
     },
     {
+      "week": 12,
+      "leagueRecordId": "BBU14",
+      "highScore": 161.15,
+      "winners": [
+        {
+          "week": 12,
+          "leagueRecordId": "BBU14",
+          "sleeperLeagueId": "1395814066945036288",
+          "rosterId": 3,
+          "ownerId": "729201775764180992",
+          "manager": "BammBamKam",
+          "teamName": "BammBamKam",
+          "points": 161.15,
+          "sourceUrl": "https://api.sleeper.app/v1/league/1395814066945036288/matchups/12",
+          "identityBasis": "Current Sleeper roster owner; historical ownership not inferred"
+        }
+      ]
+    },
+    {
       "week": 1,
       "leagueRecordId": "BBU15",
       "highScore": 180.86,
@@ -3496,6 +3786,25 @@
           "teamName": "Shinigami",
           "points": 125.58,
           "sourceUrl": "https://api.sleeper.app/v1/league/1400552006992556032/matchups/11",
+          "identityBasis": "Current Sleeper roster owner; historical ownership not inferred"
+        }
+      ]
+    },
+    {
+      "week": 12,
+      "leagueRecordId": "BBU15",
+      "highScore": 196.84,
+      "winners": [
+        {
+          "week": 12,
+          "leagueRecordId": "BBU15",
+          "sleeperLeagueId": "1400552006992556032",
+          "rosterId": 3,
+          "ownerId": "983473463291711488",
+          "manager": "Kribi",
+          "teamName": "Shinigami",
+          "points": 196.84,
+          "sourceUrl": "https://api.sleeper.app/v1/league/1400552006992556032/matchups/12",
           "identityBasis": "Current Sleeper roster owner; historical ownership not inferred"
         }
       ]
