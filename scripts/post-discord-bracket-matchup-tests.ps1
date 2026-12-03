@@ -247,7 +247,7 @@ foreach ($pair in $pairs) {
   # Keep the same thread IDs while refreshing the actual seeded team names.
   $title = $titleTeams -join ' vs '
   if ($title.Length -gt 100) { throw 'Matchup title exceeds Discord channel name limit.' }
-  $scoreNote = if ($showScores) { 'Week 13 scores | Tuesday refresh' } else { 'Scores begin Week 13.' }
+  $scoreNote = if ($showScores) { 'Week 13 scores | Updated ' + [DateTime]::UtcNow.ToString("yyyy-MM-dd HH:mm 'UTC'") } else { 'Scores begin Week 13.' }
   $fieldLabel = if ($LockedField) { 'Locked' } else { 'Projected' }
   $intro = "## SCORE`n`n$($scoreboardTeams -join "`n`n")`n`n-# $fieldLabel $(if ($wildcard) {'Wild Card Play-In'} else {'Round 1'}) | $scoreNote"
   $plans += @{ key = "2026-round1-$($pair[0])-$($pair[1])"; threadName = $title; intro = @{username='VBP Bracket Playoffs'; content=$intro; embeds=@(); flags=4; allowed_mentions=@{parse=@()}}; teams=$teamPayloads }
