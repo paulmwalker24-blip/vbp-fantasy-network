@@ -238,7 +238,8 @@ foreach ($pair in $pairs) {
         $lines += "$position | $playerName"
       }
     }
-    $lines += @('', "-# Roster snapshot $((Get-Date).ToString('MMM d, h:mm tt')) CT")
+    $snapshotTime = [TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([datetime]::UtcNow, 'Central Standard Time')
+    $lines += @('', "-# Roster snapshot $($snapshotTime.ToString('MMM d, h:mm tt')) CT")
     $content = $lines -join "`n"
     if ($content.Length -gt 2000) { throw 'Team message exceeds 2000 characters.' }
     $teamPayloads += @{ username = 'VBP Bracket Playoffs'; content = $content; embeds = @(); allowed_mentions = @{ parse = @() }; flags = 4 }
