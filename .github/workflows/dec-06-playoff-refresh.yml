@@ -1,0 +1,130 @@
+name: Dec 6 playoff score catch-up
+on:
+  push:
+    branches: ['ops/2026-12-06-playoff-refresh']
+    paths: ['.github/workflows/dec-06-playoff-refresh.yml']
+permissions:
+  contents: read
+concurrency:
+  group: redraft-bracket-discord-standings
+  cancel-in-progress: false
+jobs:
+  first:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Refresh existing Week 13 playoff threads
+        shell: pwsh
+        env:
+          PHASE: first
+          DISCORD_WEBHOOK_REDRAFT_BRACKET_PLAYOFFS: ${{ secrets.DISCORD_WEBHOOK_REDRAFT_BRACKET_PLAYOFFS }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Set-StrictMode -Version Latest
+          $hardStop = [DateTimeOffset]::Parse('2026-12-07T06:00:00Z')
+          $notBefore = [DateTimeOffset]::Parse('2026-12-06T18:00:00Z')
+          $now = [DateTimeOffset]::UtcNow
+          if ($now -lt $notBefore -or $now -ge $hardStop) { Write-Host 'Outside the authorized Sunday window.'; exit 0 }
+          if (-not $env:DISCORD_WEBHOOK_REDRAFT_BRACKET_PLAYOFFS -or -not $env:DISCORD_BOT_TOKEN) { throw 'Playoff credentials unavailable.' }
+          $phaseStop = $hardStop
+          if ($env:PHASE -eq 'first') {
+            $candidate = [DateTimeOffset]::Parse('2026-12-07T00:55:00Z')
+            if ($candidate -le $now -or ($candidate - $now).TotalMinutes -gt 330) { throw 'First runner is outside its scheduled window.' }
+            $phaseStop = $candidate
+          }
+          $fieldPath = 'data/bracket-playoff-field-2026.json'
+          $statePath = 'data/discord-bracket-matchups-state.json'
+          $field = Get-Content -LiteralPath $fieldPath -Raw | ConvertFrom-Json
+          $group = @($field.groups | Where-Object groupId -eq 'BRACKET-2026-1')
+          if (-not $field.playoffFieldLocked -or $group.Count -ne 1 -or @($group[0].week13.mainRound).Count -ne 15) { throw 'The locked Week 13 bracket is missing or invalid.' }
+          $state = Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json
+          $keys = @((1..15 | ForEach-Object { "2026-round1-$_-$((31 - $_))" })); $keys += '2026-round1-31-32'
+          if ($state.channelId -ne '1569380664799920278' -or @($state.posts.PSObject.Properties).Count -ne 16) { throw 'Unexpected playoff forum or saved matchup count.' }
+          foreach ($key in $keys) {
+            $saved = $state.posts.PSObject.Properties[$key].Value
+            if ($saved.threadId -notmatch '^\d+$' -or $saved.messageId -notmatch '^\d+$' -or @($saved.teamMessageIds).Count -ne 2 -or @($saved.teamMessageIds | Where-Object { $_ -match '^\d+$' }).Count -ne 2 -or @($saved.obsoleteMessageIds).Count -ne 0) { throw 'A saved matchup thread or roster message is not safe to refresh.' }
+          }
+          New-Item -ItemType Directory -Path 'tmp' -Force | Out-Null
+          $failures = 0
+          while (($phaseStop - [DateTimeOffset]::UtcNow).TotalSeconds -ge 270) {
+            $start = [DateTimeOffset]::UtcNow
+            Write-Host ('Starting Week 13 playoff-only refresh at ' + $start.ToString('o'))
+            try {
+              & ./scripts/post-discord-bracket-matchup-tests.ps1 -LedgerPath $fieldPath -StatePath $statePath -AllMatchups -LockedField
+              $failures = 0
+              Write-Host ('Verified Week 13 playoff score refresh at ' + [DateTimeOffset]::UtcNow.ToString('o'))
+            } catch {
+              $failures++
+              Write-Warning ('Playoff refresh did not complete: ' + $_.Exception.Message)
+              if ($failures -ge 2) { throw 'Stopped after two consecutive playoff refresh failures.' }
+            }
+            $next = $start.AddMinutes(5)
+            if (($phaseStop - $next).TotalSeconds -lt 270) { break }
+            $seconds = [int][Math]::Ceiling(($next - [DateTimeOffset]::UtcNow).TotalSeconds)
+            if ($seconds -gt 0) { Start-Sleep -Seconds $seconds }
+          }
+          Write-Host ('Runner phase ended without changing the normal schedule: ' + [DateTimeOffset]::UtcNow.ToString('o'))
+  second:
+    needs: first
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Refresh existing Week 13 playoff threads
+        shell: pwsh
+        env:
+          PHASE: second
+          DISCORD_WEBHOOK_REDRAFT_BRACKET_PLAYOFFS: ${{ secrets.DISCORD_WEBHOOK_REDRAFT_BRACKET_PLAYOFFS }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Set-StrictMode -Version Latest
+          $hardStop = [DateTimeOffset]::Parse('2026-12-07T06:00:00Z')
+          $notBefore = [DateTimeOffset]::Parse('2026-12-06T18:00:00Z')
+          $now = [DateTimeOffset]::UtcNow
+          if ($now -lt $notBefore -or $now -ge $hardStop) { Write-Host 'Outside the authorized Sunday window.'; exit 0 }
+          if (-not $env:DISCORD_WEBHOOK_REDRAFT_BRACKET_PLAYOFFS -or -not $env:DISCORD_BOT_TOKEN) { throw 'Playoff credentials unavailable.' }
+          $phaseStop = $hardStop
+          if ($env:PHASE -eq 'first') {
+            $candidate = [DateTimeOffset]::Parse('2026-12-07T00:55:00Z')
+            if ($candidate -le $now -or ($candidate - $now).TotalMinutes -gt 330) { throw 'First runner is outside its scheduled window.' }
+            $phaseStop = $candidate
+          }
+          $fieldPath = 'data/bracket-playoff-field-2026.json'
+          $statePath = 'data/discord-bracket-matchups-state.json'
+          $field = Get-Content -LiteralPath $fieldPath -Raw | ConvertFrom-Json
+          $group = @($field.groups | Where-Object groupId -eq 'BRACKET-2026-1')
+          if (-not $field.playoffFieldLocked -or $group.Count -ne 1 -or @($group[0].week13.mainRound).Count -ne 15) { throw 'The locked Week 13 bracket is missing or invalid.' }
+          $state = Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json
+          $keys = @((1..15 | ForEach-Object { "2026-round1-$_-$((31 - $_))" })); $keys += '2026-round1-31-32'
+          if ($state.channelId -ne '1569380664799920278' -or @($state.posts.PSObject.Properties).Count -ne 16) { throw 'Unexpected playoff forum or saved matchup count.' }
+          foreach ($key in $keys) {
+            $saved = $state.posts.PSObject.Properties[$key].Value
+            if ($saved.threadId -notmatch '^\d+$' -or $saved.messageId -notmatch '^\d+$' -or @($saved.teamMessageIds).Count -ne 2 -or @($saved.teamMessageIds | Where-Object { $_ -match '^\d+$' }).Count -ne 2 -or @($saved.obsoleteMessageIds).Count -ne 0) { throw 'A saved matchup thread or roster message is not safe to refresh.' }
+          }
+          New-Item -ItemType Directory -Path 'tmp' -Force | Out-Null
+          $failures = 0
+          while (($phaseStop - [DateTimeOffset]::UtcNow).TotalSeconds -ge 270) {
+            $start = [DateTimeOffset]::UtcNow
+            Write-Host ('Starting Week 13 playoff-only refresh at ' + $start.ToString('o'))
+            try {
+              & ./scripts/post-discord-bracket-matchup-tests.ps1 -LedgerPath $fieldPath -StatePath $statePath -AllMatchups -LockedField
+              $failures = 0
+              Write-Host ('Verified Week 13 playoff score refresh at ' + [DateTimeOffset]::UtcNow.ToString('o'))
+            } catch {
+              $failures++
+              Write-Warning ('Playoff refresh did not complete: ' + $_.Exception.Message)
+              if ($failures -ge 2) { throw 'Stopped after two consecutive playoff refresh failures.' }
+            }
+            $next = $start.AddMinutes(5)
+            if (($phaseStop - $next).TotalSeconds -lt 270) { break }
+            $seconds = [int][Math]::Ceiling(($next - [DateTimeOffset]::UtcNow).TotalSeconds)
+            if ($seconds -gt 0) { Start-Sleep -Seconds $seconds }
+          }
+          Write-Host ('Runner phase ended without changing the normal schedule: ' + [DateTimeOffset]::UtcNow.ToString('o'))
