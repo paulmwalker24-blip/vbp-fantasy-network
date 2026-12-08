@@ -1,0 +1,35 @@
+name: Dec 8 playoff handoff
+on:
+  push:
+    branches: ['ops/2026-12-08-round2']
+    paths: ['.github/workflows/dec-08-playoff-handoff.yml']
+permissions:
+  contents: read
+concurrency:
+  group: redraft-bracket-discord-standings
+  cancel-in-progress: false
+jobs:
+  handoff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DISCORD_WEBHOOK_REDRAFT_BRACKET_PLAYOFFS: ${{ secrets.DISCORD_WEBHOOK_REDRAFT_BRACKET_PLAYOFFS }}
+      DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify scores and existing playoff threads
+        run: python3 scripts/dec-08-playoff-handoff.py check
+      - name: Refresh all Week 13 scores and rosters
+        shell: pwsh
+        run: |
+          ./scripts/post-discord-bracket-matchup-tests.ps1 -LedgerPath data/bracket-playoff-field-2026.json -StatePath data/discord-bracket-matchups-state.json -AllMatchups -LockedField
+      - name: Complete Round 1 and open Round 2
+        run: python3 scripts/dec-08-playoff-handoff.py publish
+      - name: Preserve verified thread and message IDs
+        uses: actions/upload-artifact@v4
+        with:
+          name: vbp-week14-discord-state
+          path: vbp-week14-discord-state.json
+          if-no-files-found: error
