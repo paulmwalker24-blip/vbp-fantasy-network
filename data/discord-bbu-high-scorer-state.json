@@ -4,11 +4,12 @@
   "webhookId": "1540365476234919956",
   "groupId": "BBU-2026",
   "season": "2026",
-  "completedWeek": 12,
-  "signature": "audited-15-room-week-12",
+  "completedWeek": 13,
+  "signature": "audited-15-room-week-13",
   "messageId": "1540370236933410817",
   "weeklyHighScores": [
     {
+      "score": 211.11,
       "winners": [
         {
           "teamName": "BammBamKam",
@@ -16,10 +17,10 @@
           "rosterId": 3
         }
       ],
-      "week": 1,
-      "score": 211.11
+      "week": 1
     },
     {
+      "score": 170.08,
       "winners": [
         {
           "teamName": "HopscotchDaisy",
@@ -27,10 +28,10 @@
           "rosterId": 1
         }
       ],
-      "week": 2,
-      "score": 170.08
+      "week": 2
     },
     {
+      "score": 176.06,
       "winners": [
         {
           "teamName": "jessegambo",
@@ -38,10 +39,10 @@
           "rosterId": 8
         }
       ],
-      "week": 3,
-      "score": 176.06
+      "week": 3
     },
     {
+      "score": 193.17,
       "winners": [
         {
           "teamName": "sumbrad",
@@ -49,10 +50,10 @@
           "rosterId": 4
         }
       ],
-      "week": 4,
-      "score": 193.17
+      "week": 4
     },
     {
+      "score": 175.68,
       "winners": [
         {
           "teamName": "hwright0490",
@@ -60,10 +61,10 @@
           "rosterId": 6
         }
       ],
-      "week": 5,
-      "score": 175.68
+      "week": 5
     },
     {
+      "score": 150.74,
       "winners": [
         {
           "teamName": "BammBamKam",
@@ -71,10 +72,10 @@
           "rosterId": 3
         }
       ],
-      "week": 6,
-      "score": 150.74
+      "week": 6
     },
     {
+      "score": 173.42,
       "winners": [
         {
           "teamName": "jakeejk",
@@ -82,10 +83,10 @@
           "rosterId": 2
         }
       ],
-      "week": 7,
-      "score": 173.42
+      "week": 7
     },
     {
+      "score": 181.48,
       "winners": [
         {
           "teamName": "TryanboloneBB",
@@ -93,10 +94,10 @@
           "rosterId": 6
         }
       ],
-      "week": 8,
-      "score": 181.48
+      "week": 8
     },
     {
+      "score": 162.65,
       "winners": [
         {
           "teamName": "kj0116",
@@ -104,10 +105,10 @@
           "rosterId": 4
         }
       ],
-      "week": 9,
-      "score": 162.65
+      "week": 9
     },
     {
+      "score": 207.22,
       "winners": [
         {
           "teamName": "heeshang",
@@ -115,10 +116,10 @@
           "rosterId": 1
         }
       ],
-      "week": 10,
-      "score": 207.22
+      "week": 10
     },
     {
+      "score": 148.11,
       "winners": [
         {
           "teamName": "HopscotchDaisy",
@@ -126,10 +127,10 @@
           "rosterId": 2
         }
       ],
-      "week": 11,
-      "score": 148.11
+      "week": 11
     },
     {
+      "score": 196.84,
       "winners": [
         {
           "teamName": "Kribi",
@@ -137,9 +138,19 @@
           "rosterId": 3
         }
       ],
-      "week": 12,
-      "score": 196.84
+      "week": 12
+    },
+    {
+      "score": 152.81,
+      "winners": [
+        {
+          "teamName": "BakDraft",
+          "leagueRecordId": "BBU7",
+          "rosterId": 5
+        }
+      ],
+      "week": 13
     }
   ],
-  "updatedAt": "2026-12-03T15:58:52.2437504+00:00"
+  "updatedAt": "2026-12-09T04:49:49.4759821+00:00"
 }

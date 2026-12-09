@@ -1,6 +1,6 @@
 # BBU weekly high-score audit — 2026
 
-Verified all 15 rooms for Weeks 1-12 : 1800 team scores. Each weekly prize is $5 total; ties split it. Payment status is not recorded. Names identify current roster owners; historical ownership requires commissioner review if changed.
+Verified all 15 rooms for Weeks 1-13 : 1950 team scores. Each weekly prize is $5 total; ties split it. Payment status is not recorded. Names identify current roster owners; historical ownership requires commissioner review if changed.
 
 | Week | Manager | Team | Room | Score | Prize | Status |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -16,6 +16,7 @@ Verified all 15 rooms for Weeks 1-12 : 1800 team scores. Each weekly prize is $5
 | 10 | heeshang | heeshang | BBU12 | 207.22 | $5.00 | Verified; payment not recorded |
 | 11 | HopscotchDaisy | HopscotchDaisy | BBU6 | 148.11 | $5.00 | Verified; payment not recorded |
 | 12 | Kribi | Shinigami | BBU15 | 196.84 | $5.00 | Verified; payment not recorded |
+| 13 | BakDraft | BakDraft | BBU7 | 152.81 | $5.00 | Verified; payment not recorded |
 
 ## Every room, every week
 
@@ -201,3 +202,18 @@ Verified all 15 rooms for Weeks 1-12 : 1800 team scores. Each weekly prize is $5
 | 12 | BBU13 | TeamRONQ | 151.22 |
 | 12 | BBU14 | BammBamKam | 161.15 |
 | 12 | BBU15 | Kribi | 196.84 |
+| 13 | BBU1 | kj0116 | 124.53 |
+| 13 | BBU2 | bryanb460 | 138.11 |
+| 13 | BBU3 | Cameron74 | 129.98 |
+| 13 | BBU4 | Cameron74 | 137.42 |
+| 13 | BBU5 | OmahaaaSet | 148.51 |
+| 13 | BBU6 | hankburnem | 130.67 |
+| 13 | BBU7 | BakDraft | 152.81 |
+| 13 | BBU8 | Gumorak | 133.61 |
+| 13 | BBU9 | cokeboy99 | 142.55 |
+| 13 | BBU10 | Doobee | 132.53 |
+| 13 | BBU11 | ChairmenFantasy | 135.71 |
+| 13 | BBU12 | ChairmenFantasy | 140.73 |
+| 13 | BBU13 | halfmedal442 | 130.01 |
+| 13 | BBU14 | SLKing17 | 126.42 |
+| 13 | BBU15 | Kribi | 148.43 |
