@@ -1,9 +1,4 @@
 {
-  "leagueCount": 15,
-  "teamCount": 150,
-  "overallPrize": 415,
-  "throughWeek": 13,
-  "season": "2026",
   "entries": [
     {
       "leagueRecordId": "BBU15",
@@ -694,7 +689,7 @@
       "sleeperLeagueId": "1339095313704554496",
       "rosterId": 10,
       "manager": "OutlawReturns",
-      "teamName": "OutlawReturns",
+      "teamName": "🔴",
       "points": 1497.16,
       "sourceUrl": "https://api.sleeper.app/v1/league/1339095313704554496/rosters"
     },
@@ -1356,5 +1351,10 @@
       "sourceUrl": "https://api.sleeper.app/v1/league/1362480515533242368/rosters"
     }
   ],
-  "verifiedAt": "2026-12-09T04:50:57.6524164Z"
+  "verifiedAt": "2026-12-10T04:21:11.7325893Z",
+  "overallPrize": 415,
+  "throughWeek": 13,
+  "leagueCount": 15,
+  "teamCount": 150,
+  "season": "2026"
 }
