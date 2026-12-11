@@ -5,6 +5,7 @@ on:
     paths: ['.github/workflows/dec-11-round16-refresh.yml']
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: redraft-bracket-discord-standings
   cancel-in-progress: false
@@ -13,6 +14,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - name: Read original Round of 16 publication receipt
+        uses: actions/download-artifact@v4
+        with:
+          name: vbp-week14-discord-state
+          run-id: '48114943840'
+          github-token: ${{ github.token }}
+          path: /tmp/vbp-original-round16
       - name: Validate, update, and read back existing Week 14 posts
         env:
           DISCORD_WEBHOOK_REDRAFT_BRACKET_PLAYOFFS: ${{ secrets.DISCORD_WEBHOOK_REDRAFT_BRACKET_PLAYOFFS }}
@@ -23,6 +31,7 @@ jobs:
           import concurrent.futures as cf
           import datetime as dt
           import json, os, re, time
+          from pathlib import Path
           from decimal import Decimal
           from urllib import request, error
           from zoneinfo import ZoneInfo
@@ -80,6 +89,8 @@ jobs:
               f=d('/channels/'+forum)
               assert f['id']==forum and f['guild_id']==guild and f['type']==15
               print('Verified existing forum and webhook.',flush=True)
+              prior=json.loads(Path('/tmp/vbp-original-round16/vbp-week14-discord-state.json').read_text())
+              assert prior['forum']==forum and prior['week']==14 and len(prior['round2'])==8
               all_threads=[]
               for a,b,tid in pairs:
                   print(f'Checking existing matchup {a}v{b}.',flush=True)
@@ -89,13 +100,14 @@ jobs:
                   marker=f'2026 Round 2 · {a}v{b}'
                   intro=owner(tid,tid)
                   assert intro['content'].splitlines()[-1]=='-# '+marker
-                  msgs=d(f'/channels/{tid}/messages?limit=100')
+                  saved=prior['round2'][str(a)]
+                  assert saved['positions']==[a,b] and saved['threadId']==tid and saved['messageId']==tid
+                  mids=saved['teamMessageIds']
+                  assert len(mids)==2 and len(set(mids))==2 and all(mid.isdecimal() and mid!=tid for mid in mids)
                   roster_posts=[]
-                  for pos in (a,b):
-                      matches=[m for m in msgs if m.get('webhook_id')==webhook_id and any(line.strip()=='-# '+marker+' · roster '+str(pos) for line in m.get('content','').splitlines())]
-                      assert len(matches)==1, f'Expected one current roster message for position {pos}, found {len(matches)}.'
-                      m=matches[0]
-                      m=owner(tid,m['id'])
+                  for pos,mid in zip((a,b),mids):
+                      m=owner(tid,mid)
+                      assert m['content'].splitlines()[-1:]==['-# '+marker+' · roster '+str(pos)], f'Roster marker did not match saved position {pos}.'
                       lines=m['content'].splitlines()
                       assert lines[0].startswith(f'## #{pos} ')
                       name=lines[0][len(f'## #{pos} '):]
