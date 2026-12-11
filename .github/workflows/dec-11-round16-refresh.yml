@@ -79,8 +79,10 @@ jobs:
               assert w['id']==webhook_id and w['channel_id']==forum
               f=d('/channels/'+forum)
               assert f['id']==forum and f['guild_id']==guild and f['type']==15
+              print('Verified existing forum and webhook.',flush=True)
               all_threads=[]
               for a,b,tid in pairs:
+                  print(f'Checking existing matchup {a}v{b}.',flush=True)
                   thread=d('/channels/'+tid)
                   assert thread['id']==tid and thread['parent_id']==forum and thread['guild_id']==guild and thread['type']==11
                   assert not thread['thread_metadata'].get('locked'), 'A Round of 16 thread is locked; no changes made.'
@@ -90,13 +92,19 @@ jobs:
                   msgs=d(f'/channels/{tid}/messages?limit=100')
                   roster_posts=[]
                   for pos in (a,b):
-                      m,=[m for m in msgs if m.get('webhook_id')==webhook_id and m['content'].splitlines()[-1:]==['-# '+marker+' · roster '+str(pos)]]
+                      matches=[m for m in msgs if m.get('webhook_id')==webhook_id and any(line.strip()=='-# '+marker+' · roster '+str(pos) for line in m.get('content','').splitlines())]
+                      assert len(matches)==1, f'Expected one current roster message for position {pos}, found {len(matches)}.'
+                      m=matches[0]
                       m=owner(tid,m['id'])
                       lines=m['content'].splitlines()
                       assert lines[0].startswith(f'## #{pos} ')
                       name=lines[0][len(f'## #{pos} '):]
-                      link,=re.findall(r'\[View team in Sleeper\]\((https://sleeper\.com/leagues/(\d+)/team/(\d+))\)',m['content'])
-                      divseed,=[s for s in lines if ' · Original seed #' in s]
+                      team_links=re.findall(r'\[View team in Sleeper\]\((https://sleeper\.com/leagues/(\d+)/team/(\d+))\)',m['content'])
+                      assert len(team_links)==1, f'Expected one Sleeper team link for position {pos}.'
+                      link=team_links[0]
+                      divseeds=[s for s in lines if ' · Original seed #' in s]
+                      assert len(divseeds)==1, f'Expected bracket metadata for position {pos}.'
+                      divseed=divseeds[0]
                       roster_posts.append((pos,name,divseed,link,m))
                   first,second=roster_posts
                   assert thread['name']==f'R2 · #{a} {first[1]} vs #{b} {second[1]}'
@@ -183,7 +191,10 @@ jobs:
               try:
                   nfl=sleeper('state/nfl')
                   assert nfl['season']=='2026' and nfl['season_type']=='regular' and int(nfl['week'])>=14
-                  plans=prepare(inputs())
+                  print('Week 14 is available from Sleeper.',flush=True)
+                  existing=inputs()
+                  print('Confirmed existing Discord destinations; preparing Sleeper lineups.',flush=True)
+                  plans=prepare(existing)
                   print('PREFLIGHT OK: 8 existing Round of 16 threads, 16 Week 14 lineups, 24 existing messages.',flush=True)
                   apply(plans)
                   print('DONE: 8 threads and 24 messages verified; zero posts created.',flush=True)
