@@ -8,6 +8,12 @@ The forum contains one plain-text overview and 16 matchup threads: 1/30 through 
 
 The final field is saved once all 60 teams have 12 completed games. `data/bracket-playoff-field-2026.json` preserves that field for later runs; later results cannot reseed Round 1. If the final field is missing after 12 games, automation stops for commissioner review. Exact record/PF ties stop publication for the constitution's Max Points For review. This automation does not advance winners, create later-round posts, or replace commissioner oversight of final seeds.
 
+## Current feed: Round of 16 (Week 14)
+
+The existing workflow now updates only the eight existing Week 14 matchup threads in place. It uses the message IDs from the original verified Round of 16 publication receipt (run 48114943840), weekly Sleeper starters and scores, and the current bench, IR, and taxi. Round 1 is historical and the workflow no longer runs its publisher. The regular standings card keeps its old schedule.
+
+The cadence is unchanged: daily at 7:13 a.m. Central and every five minutes on Sunday from noon through 11:55 p.m. Central. The Round 2 update window includes the Week 14 correction days and ends before Thursday, Dec. 17; it does not advance or reseed the bracket. A manual playoff-only run skips the standings card and ledger. Use dry run for a read-only preflight. The updater edits the 24 known messages only, verifies readback, and will not create replacements.
+
 ## Credentials and state
 
 - GitHub secret: `DISCORD_WEBHOOK_REDRAFT_BRACKET_PLAYOFFS`.
@@ -34,4 +40,4 @@ Automatically archived matchup threads are reopened before roster edits. Archive
 
 ## Playoff refresh schedule
 
-The existing workflow refreshes playoff posts daily at 7:13 AM America/Chicago and every five minutes Sundays from noon through 11:55 PM Central. Extra runs skip official standings publication. Updates continue through Week 17, including Tuesday January 5, 2027 for final scores; scheduled playoff publication stops January 6. Manual refreshes remain available. Score messages show their UTC update time. GitHub scheduling may delay runs. The publisher currently supports Round 1 / Week 13 only; later-round advancement remains pending.
+See **Current feed: Round of 16 (Week 14)** above for the live workflow. The Round 1 commands and state entries are retained for historical reference, not for ongoing publication.
