@@ -24,8 +24,15 @@ on:
         type: boolean
         default: false
 
+      playoff_only:
+        description: "Run just the Round of 16 playoff refresh; skip the standings card and ledger."
+        required: false
+        type: boolean
+        default: false
+
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: redraft-bracket-discord-standings
@@ -41,9 +48,10 @@ jobs:
         id: playoff_window
         shell: pwsh
         run: |
-          # Week 17 ends Monday Jan 4. Include Tuesday's final-score refresh.
+          # Round 2 is Week 14. Include Monday games and the normal postgame correction window.
+          # Never advance the bracket or restart the Week 13 publisher automatically.
           $central = [TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([DateTime]::UtcNow, 'America/Chicago')
-          $active = $central -lt [datetime]'2027-01-06T00:00:00'
+          $active = $central -ge [datetime]'2026-12-10T00:00:00' -and $central -lt [datetime]'2026-12-17T00:00:00'
           "active=$($active.ToString().ToLowerInvariant())" >> $env:GITHUB_OUTPUT
 
       - name: Checkout
@@ -54,7 +62,7 @@ jobs:
           fetch-depth: 0
 
       - name: Refresh the official bracket ledger from Sleeper
-        if: ${{ steps.playoff_window.outputs.active == 'true' || github.event_name == 'workflow_dispatch' || github.event.schedule == '0 1 * * 2' || github.event.schedule == '13 7 * * 2' }}
+        if: ${{ inputs.playoff_only != true && ( steps.playoff_window.outputs.active == 'true' || github.event_name == 'workflow_dispatch' || github.event.schedule == '0 1 * * 2' || github.event.schedule == '13 7 * * 2' ) }}
         shell: pwsh
         run: |
           powershell -NoProfile -ExecutionPolicy Bypass `
@@ -62,7 +70,7 @@ jobs:
             -GroupIds BRACKET-2026-1
 
       - name: Update the persistent Discord standings
-        if: ${{ github.event_name == 'workflow_dispatch' || github.event.schedule == '0 1 * * 2' || github.event.schedule == '13 7 * * 2' }}
+        if: ${{ inputs.playoff_only != true && ( github.event_name == 'workflow_dispatch' || github.event.schedule == '0 1 * * 2' || github.event.schedule == '13 7 * * 2' ) }}
         shell: pwsh
         env:
           DISCORD_WEBHOOK_REDRAFT_BRACKET_STANDINGS: ${{ secrets.DISCORD_WEBHOOK_REDRAFT_BRACKET_STANDINGS }}
@@ -79,21 +87,31 @@ jobs:
           }
           powershell @args
 
-      - name: Refresh playoff overview and matchup scores
-        if: ${{ success() && (steps.playoff_window.outputs.active == 'true' || github.event_name == 'workflow_dispatch') }}
+      - name: Read original Round of 16 publication receipt
+        if: ${{ success() && steps.playoff_window.outputs.active == 'true' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: vbp-week14-discord-state
+          run-id: '48114943840'
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/vbp-original-round16
+
+      - name: Refresh Week 14 scores and rosters in the eight existing Round of 16 threads
+        if: ${{ success() && steps.playoff_window.outputs.active == 'true' }}
         shell: pwsh
         env:
           DISCORD_WEBHOOK_REDRAFT_BRACKET_PLAYOFFS: ${{ secrets.DISCORD_WEBHOOK_REDRAFT_BRACKET_PLAYOFFS }}
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          VBP_ROUND16_STATE: ${{ runner.temp }}/vbp-original-round16/vbp-week14-discord-state.json
+          VBP_ROUND16_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
         run: |
-          $playoffArgs = @{}
-          if ("${{ github.event_name }}" -eq "workflow_dispatch" -and "${{ inputs.dry_run }}" -eq "true") {
-            $playoffArgs.DryRun = $true
-          }
-          & .\scripts\refresh-discord-bracket-playoffs.ps1 @playoffArgs
+          $central = [TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([DateTime]::UtcNow, 'America/Chicago')
+          $env:VBP_SNAPSHOT_TIME = $central.ToString('MMM dd, hh:mm tt') + ' CT'
+          python -B scripts/refresh-discord-round16-week14.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Save the website ledger and Discord message state
-        if: ${{ always() && (steps.playoff_window.outputs.active == 'true' || github.event_name == 'workflow_dispatch' || github.event.schedule == '0 1 * * 2' || github.event.schedule == '13 7 * * 2') && (github.event_name != 'workflow_dispatch' || inputs.dry_run == false) }}
+        if: ${{ inputs.playoff_only != true && ( always() && (steps.playoff_window.outputs.active == 'true' || github.event_name == 'workflow_dispatch' || github.event.schedule == '0 1 * * 2' || github.event.schedule == '13 7 * * 2') && (github.event_name != 'workflow_dispatch' || inputs.dry_run == false) ) }}
         shell: pwsh
         run: |
           $paths = @(
