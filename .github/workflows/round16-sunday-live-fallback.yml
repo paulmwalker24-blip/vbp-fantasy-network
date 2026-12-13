@@ -1,0 +1,112 @@
+name: Round of 16 Sunday live fallback
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/round16-sunday-live-fallback.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: redraft-bracket-discord-standings
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: ${{ vars.DISCORD_REDRAFT_BRACKET_STANDINGS_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Check the one-night fallback window
+        id: window
+        run: |
+          python3 - <<'PY'
+          import datetime as dt
+          import os
+          now = dt.datetime.now(dt.timezone.utc)
+          start = dt.datetime(2026, 12, 13, 23, tzinfo=dt.timezone.utc)
+          stop = dt.datetime(2026, 12, 14, 4, 48, tzinfo=dt.timezone.utc)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print(f"active={str(start <= now < stop).lower()}", file=out)
+          PY
+      - uses: actions/checkout@v4
+        if: steps.window.outputs.active == 'true'
+        with:
+          persist-credentials: false
+      - name: Read the original Round of 16 publication receipt
+        if: steps.window.outputs.active == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: vbp-week14-discord-state
+          run-id: '48114943840'
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/vbp-original-round16
+      - name: Verify initial refresh on all eight original threads
+        if: steps.window.outputs.active == 'true'
+        env:
+          DISCORD_WEBHOOK_REDRAFT_BRACKET_PLAYOFFS: ${{ secrets.DISCORD_WEBHOOK_REDRAFT_BRACKET_PLAYOFFS }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          VBP_ROUND16_STATE: ${{ runner.temp }}/vbp-original-round16/vbp-week14-discord-state.json
+          TZ: America/Chicago
+        run: |
+          date +%s > "$RUNNER_TEMP/round16-start"
+          export VBP_SNAPSHOT_TIME="$(date '+%b %d, %I:%M %p') CT"
+          timeout 240 python3 -B scripts/refresh-discord-round16-week14.py
+      - name: Verify second refresh at the five-minute mark
+        if: steps.window.outputs.active == 'true'
+        env:
+          DISCORD_WEBHOOK_REDRAFT_BRACKET_PLAYOFFS: ${{ secrets.DISCORD_WEBHOOK_REDRAFT_BRACKET_PLAYOFFS }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          VBP_ROUND16_STATE: ${{ runner.temp }}/vbp-original-round16/vbp-week14-discord-state.json
+          TZ: America/Chicago
+        run: |
+          remaining=$(( $(cat "$RUNNER_TEMP/round16-start") + 300 - $(date +%s) ))
+          if [ "$remaining" -gt 0 ]; then sleep "$remaining"; fi
+          if [ "$(date -u +%s)" -ge "$(date -u -d '2026-12-14 04:48:00' +%s)" ]; then exit 0; fi
+          date +%s > "$RUNNER_TEMP/round16-start"
+          export VBP_SNAPSHOT_TIME="$(date '+%b %d, %I:%M %p') CT"
+          timeout 240 python3 -B scripts/refresh-discord-round16-week14.py
+      - name: Refresh only the eight existing Week 14 threads every five minutes
+        if: steps.window.outputs.active == 'true'
+        env:
+          DISCORD_WEBHOOK_REDRAFT_BRACKET_PLAYOFFS: ${{ secrets.DISCORD_WEBHOOK_REDRAFT_BRACKET_PLAYOFFS }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          VBP_ROUND16_STATE: ${{ runner.temp }}/vbp-original-round16/vbp-week14-discord-state.json
+          PYTHONUNBUFFERED: '1'
+        run: |
+          python3 - <<'PY'
+          import datetime as dt
+          import os
+          import subprocess
+          import sys
+          import time
+          from zoneinfo import ZoneInfo
+          stop = dt.datetime(2026, 12, 14, 4, 48, tzinfo=dt.timezone.utc)
+          from pathlib import Path
+          started = int((Path(os.environ['RUNNER_TEMP']) / 'round16-start').read_text())
+          pause = max(0, 300 - (time.time() - started))
+          time.sleep(min(pause, max(0, (stop - dt.datetime.now(dt.timezone.utc)).total_seconds())))
+          next_tick = time.monotonic()
+          consecutive_failures = 0
+          while (stop - dt.datetime.now(dt.timezone.utc)).total_seconds() > 10:
+              now = dt.datetime.now(ZoneInfo("America/Chicago"))
+              print(f"ROUND16 TICK {now.isoformat()}", flush=True)
+              env = dict(os.environ, VBP_SNAPSHOT_TIME=now.strftime("%b %d, %I:%M %p") + " CT")
+              remaining = (stop - dt.datetime.now(dt.timezone.utc)).total_seconds()
+              try:
+                  result = subprocess.run(
+                      [sys.executable, "-B", "scripts/refresh-discord-round16-week14.py"],
+                      env=env, timeout=min(240, max(1, remaining)), check=False,
+                  )
+                  ok = result.returncode == 0
+              except subprocess.TimeoutExpired:
+                  ok = False
+              consecutive_failures = 0 if ok else consecutive_failures + 1
+              if not ok:
+                  print(f"::warning::Week 14 refresh failed ({consecutive_failures} consecutive).", flush=True)
+              if consecutive_failures >= 3:
+                  raise SystemExit("Stopped after three consecutive refresh failures.")
+              next_tick += 300
+              delay = min(next_tick - time.monotonic(),
+                          (stop - dt.datetime.now(dt.timezone.utc)).total_seconds())
+              if delay > 0:
+                  time.sleep(delay)
+          PY
