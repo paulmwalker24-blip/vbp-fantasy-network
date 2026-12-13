@@ -50,6 +50,20 @@ jobs:
           date +%s > "$RUNNER_TEMP/round16-start"
           export VBP_SNAPSHOT_TIME="$(date '+%b %d, %I:%M %p') CT"
           timeout 240 python3 -B scripts/refresh-discord-round16-week14.py
+      - name: Verify second refresh at the five-minute mark
+        if: steps.window.outputs.active == 'true'
+        env:
+          DISCORD_WEBHOOK_REDRAFT_BRACKET_PLAYOFFS: ${{ secrets.DISCORD_WEBHOOK_REDRAFT_BRACKET_PLAYOFFS }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          VBP_ROUND16_STATE: ${{ runner.temp }}/vbp-original-round16/vbp-week14-discord-state.json
+          TZ: America/Chicago
+        run: |
+          remaining=$(( $(cat "$RUNNER_TEMP/round16-start") + 300 - $(date +%s) ))
+          if [ "$remaining" -gt 0 ]; then sleep "$remaining"; fi
+          if [ "$(date -u +%s)" -ge "$(date -u -d '2026-12-14 04:48:00' +%s)" ]; then exit 0; fi
+          date +%s > "$RUNNER_TEMP/round16-start"
+          export VBP_SNAPSHOT_TIME="$(date '+%b %d, %I:%M %p') CT"
+          timeout 240 python3 -B scripts/refresh-discord-round16-week14.py
       - name: Refresh only the eight existing Week 14 threads every five minutes
         if: steps.window.outputs.active == 'true'
         env:
