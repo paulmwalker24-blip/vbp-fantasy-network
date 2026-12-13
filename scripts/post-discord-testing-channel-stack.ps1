@@ -25,30 +25,14 @@ function Invoke-PostScript {
     [hashtable]$Arguments
   )
 
-  $command = @("-ExecutionPolicy", "Bypass", "-File", $ScriptPath)
-  foreach ($key in $Arguments.Keys) {
-    if ($Arguments[$key] -is [bool]) {
-      if ($Arguments[$key]) { $command += "-$key" }
-      continue
-    }
-
-    $command += "-$key"
-    $command += [string]$Arguments[$key]
-  }
-  $command += "-WebhookUrl"
-  $command += $WebhookUrl
-  if ($DryRun) { $command += "-DryRun" }
-
-  $output = & powershell @command 2>&1
-  $exitCode = $LASTEXITCODE
-
-  foreach ($line in $output) {
-    Write-Host $line
+  $Arguments.WebhookUrl = $WebhookUrl
+  if ($DryRun) { $Arguments.DryRun = $true }
+  if ($ScriptPath -eq "scripts/post-discord-format-status.ps1") {
+    $Arguments.TestingStackSafeMode = $true
   }
 
-  if ($exitCode -ne 0) {
-    throw ("{0} failed with exit code {1}." -f $ScriptPath, $exitCode)
-  }
+  # Keep the original ErrorRecord so HTTP status survives the call.
+  & $ScriptPath @Arguments | Out-Host
 }
 
 if (-not (Test-Path -LiteralPath $WebhookConfigPath)) {
@@ -100,7 +84,16 @@ $results = foreach ($item in $stack) {
   $statusArgs = @{} + $item.statusArgs
   $statusArgs.StatePath = $StatePath
   if ($ForceNewPost) { $statusArgs.ForceNewPost = $true }
-  Invoke-PostScript -ScriptPath $item.statusScript -WebhookUrl $webhookUrl -Arguments $statusArgs
+  try {
+    Invoke-PostScript -ScriptPath $item.statusScript -WebhookUrl $webhookUrl -Arguments $statusArgs
+  } catch {
+    $statusProperty = $_.Exception.PSObject.Properties["Response"]
+    $status = if ($statusProperty -and $statusProperty.Value) { "HTTP $([int]$statusProperty.Value.StatusCode)" } else { $_.Exception.GetType().Name }
+    # Do not print the exception message or response body: either can contain a webhook URL.
+    Write-Warning ("{0} failed: {1} in {2} at line {3}." -f $item.channel, $status, $item.statusScript, $_.InvocationInfo.ScriptLineNumber)
+    [pscustomobject]@{ channel = $item.channel; guideKey = $item.guideKey; status = "failed"; reason = $status }
+    continue
+  }
 
   [pscustomobject]@{
     channel = $item.channel
@@ -113,7 +106,11 @@ $results = foreach ($item in $stack) {
 if ($PassThru) {
   $results
 } else {
-  $posted = @($results | Where-Object { $_.status -ne "skipped" }).Count
+  $posted = @($results | Where-Object { $_.status -in @("posted", "dry-run") }).Count
   $skipped = @($results | Where-Object { $_.status -eq "skipped" }).Count
-  Write-Host ("Testing channel stack complete. Processed: {0}; skipped: {1}." -f $posted, $skipped)
+  $failed = @($results | Where-Object { $_.status -eq "failed" }).Count
+  Write-Host ("Testing channel stack complete. Processed: {0}; skipped: {1}; failed: {2}." -f $posted, $skipped, $failed)
+  if ($failed -gt 0) {
+    throw "$failed testing channel(s) failed; see individual warnings above."
+  }
 }
