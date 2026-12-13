@@ -34,6 +34,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.ref || 'main' }}
+          fetch-depth: 0
 
       - name: Build private Discord webhook config
         shell: pwsh
@@ -77,26 +80,26 @@ jobs:
           $config | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath data/private/discord-webhooks.json
 
       - name: Post Discord testing channel stack
+        id: testing_post
         shell: pwsh
+        env:
+          TEST_STACK_CHANNELS: ${{ inputs.channels }}
+          TEST_STACK_DRY_RUN: ${{ inputs.dry_run }}
+          TEST_STACK_REF: ${{ github.ref }}
+          TEST_STACK_EVENT: ${{ github.event_name }}
         run: |
-          $args = @("-ExecutionPolicy", "Bypass", "-File", ".\scripts\post-discord-testing-channel-stack.ps1")
-          $args += "-StatePath"
-          $args += "data/discord-message-state.json"
-
-          $channels = "${{ inputs.channels }}".Trim()
-          if (-not [string]::IsNullOrWhiteSpace($channels)) {
-            $args += "-Channels"
-            $args += (($channels -split "," | ForEach-Object { $_.Trim() } | Where-Object { $_ }) -join ",")
+          $params = @{ StatePath = "data/discord-message-state.json" }
+          $channels = ([string]$env:TEST_STACK_CHANNELS).Trim()
+          if ($channels) {
+            $params.Channels = @($channels -split "," | ForEach-Object { $_.Trim() } | Where-Object { $_ })
           }
-
-          if ("${{ inputs.dry_run }}" -eq "true") {
-            $args += "-DryRun"
+          if ($env:TEST_STACK_DRY_RUN -eq "true" -or $env:TEST_STACK_REF -ne "refs/heads/main" -or $env:TEST_STACK_EVENT -eq "push") {
+            $params.DryRun = $true
           }
-
-          powershell @args
+          .\scripts\post-discord-testing-channel-stack.ps1 @params
 
       - name: Save Discord message state
-        if: ${{ github.event_name != 'workflow_dispatch' || inputs.dry_run == false }}
+        if: ${{ !cancelled() && github.ref == 'refs/heads/main' && (steps.testing_post.outcome == 'success' || steps.testing_post.outcome == 'failure') && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.dry_run == false)) }}
         shell: pwsh
         run: |
           if (-not (Test-Path -LiteralPath data/discord-message-state.json)) {
