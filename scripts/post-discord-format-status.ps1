@@ -8,6 +8,7 @@ param(
   [string]$StateKey = "",
   [string]$WebhookUrl = $env:DISCORD_WEBHOOK_URL,
   [switch]$ForceNewPost,
+  [switch]$TestingStackSafeMode,
   [switch]$DryRun,
   [switch]$PassThru
 )
@@ -445,14 +446,24 @@ $leagueRows = foreach ($league in $leaguePayload.leagues) {
   $openSpots = [math]::Max($teams - $assigned, 0)
   $sleeperStatus = ""
   $draftStatus = ""
+  $usingSavedCounts = $false
 
   if (-not [string]::IsNullOrWhiteSpace($sleeperLeagueId)) {
-    $snapshot = Get-SleeperAssignedSnapshot -LeagueId $sleeperLeagueId -UseUsers:($config.key -eq "pickem")
-    $teams = $snapshot.teams
-    $assigned = $snapshot.assigned
-    $openSpots = $snapshot.openSpots
-    $sleeperStatus = $snapshot.status
-    $draftStatus = $snapshot.draftStatus
+    try {
+      $snapshot = Get-SleeperAssignedSnapshot -LeagueId $sleeperLeagueId -UseUsers:($config.key -eq "pickem")
+      $teams = $snapshot.teams
+      $assigned = $snapshot.assigned
+      $openSpots = $snapshot.openSpots
+      $sleeperStatus = $snapshot.status
+      $draftStatus = $snapshot.draftStatus
+    } catch {
+      $responseProperty = $_.Exception.PSObject.Properties["Response"]
+      if (-not $TestingStackSafeMode -or -not $responseProperty -or -not $responseProperty.Value -or [int]$responseProperty.Value.StatusCode -ne 404) {
+        throw
+      }
+      $usingSavedCounts = $true
+      Write-Warning ("Sleeper returned HTTP 404 for a {0} league. Using saved listing counts, not live availability." -f $config.label)
+    }
   }
 
   $leagueId = [string]$league.id
@@ -471,6 +482,7 @@ $leagueRows = foreach ($league in $leaguePayload.leagues) {
     status = $status
     statusMarker = $statusMarker
     statusLabel = ConvertTo-TitleText $status
+    usingSavedCounts = $usingSavedCounts
     sleeperStatus = $sleeperStatus
     sleeperStatusLabel = if ($sleeperStatus) { ConvertTo-TitleText $sleeperStatus } else { "" }
     draftStatus = $draftStatus
@@ -506,6 +518,7 @@ $paidText = if ($null -ne $totalPaid -and $totalTeams -gt 0) {
 } else {
   "Paid counts not supplied yet"
 }
+$hasSavedCounts = @($leagueRows | Where-Object { $_.usingSavedCounts }).Count -gt 0
 $snapshotText = if ($totalTeams -gt 0) {
   "$totalAssigned/$totalTeams assigned | $totalOpen open"
 } else {
@@ -537,7 +550,7 @@ $overviewDescription = @(
   "**Current Snapshot**",
   "$($leagueRows.Count) league record(s)",
   $snapshotText,
-  $paidText,
+  $(if ($hasSavedCounts) { "$paidText`n**Live data unavailable for one or more leagues. Saved counts are not verified openings.**" } else { $paidText }),
   "",
   "**Full / Established Rooms**",
   $fullSummaryText,
@@ -568,7 +581,7 @@ $overviewEmbed = New-EmbedObject @{
 $visibleRows = @($openRows | Select-Object -First 9)
 $leagueEmbeds = foreach ($row in $visibleRows) {
   $rowPaidText = if ($null -ne $row.paid) { "$($row.paid)/$($row.teams)" } else { "Not supplied" }
-  $joinText = if ($row.inviteLink) { $row.inviteLink } else { "No public invite listed" }
+  $joinText = if ($row.usingSavedCounts) { "Verify availability with a commissioner" } elseif ($row.inviteLink) { $row.inviteLink } else { "No public invite listed" }
   $draftLine = if ($row.draftStatusLabel) { "**Draft status:** $($row.draftStatusLabel)" } else { $null }
   $sleeperLine = if ($row.sleeperStatusLabel) { "**Sleeper status:** $($row.sleeperStatusLabel)" } else { $null }
   $notesLine = if ($row.notes) { "**Notes:** $($row.notes)" } else { $null }
@@ -579,7 +592,7 @@ $leagueEmbeds = foreach ($row in $visibleRows) {
     "**Buy-in:** $($row.buyIn)",
     "**Assigned teams:** $($row.assigned)/$($row.teams)",
     "**Paid teams:** $rowPaidText",
-    "**Open spots:** $($row.openSpots)",
+    $(if ($row.usingSavedCounts) { "**Open spots:** Unverified (saved count: $($row.openSpots))" } else { "**Open spots:** $($row.openSpots)" }),
     "**Join:** $joinText",
     "**Rules:** $($row.rulesLink)",
     $notesLine
@@ -598,7 +611,7 @@ $leagueEmbeds = foreach ($row in $visibleRows) {
     timestamp = $timestamp
   }
 
-  if ($row.inviteLink) {
+  if ($row.inviteLink -and -not $row.usingSavedCounts) {
     $embed.url = $row.inviteLink
   }
 
@@ -654,6 +667,7 @@ if (-not $DryRun) {
       $result.messageId = $existingMessageId
       $result.action = "updated"
     } catch {
+      if ($TestingStackSafeMode) { throw }
       Write-Warning ("Could not update stored Discord message {0}; posting a new {1} status message instead. {2}" -f $existingMessageId, $config.label, $_.Exception.Message)
     }
   }
