@@ -1,126 +1,126 @@
 {
-    "redraft-bracket-status":  {
-                                   "messageId":  "1515833084753219665",
-                                   "groupId":  "BRACKET-2026-1",
-                                   "updatedAt":  "2026-07-31T19:44:30"
-                               },
-    "redraft-status":  {
-                           "messageId":  "1516478051683143923",
-                           "updatedAt":  "2026-07-31T19:44:32"
-                       },
-    "dynasty-bracket-status":  {
-                                   "messageId":  "1515845386433200179",
-                                   "updatedAt":  "2026-07-31T19:44:19"
-                               },
-    "bbu-status":  {
-                       "messageId":  "1515845390325383218",
-                       "updatedAt":  "2026-07-31T19:44:13"
-                   },
-    "keeper-status":  {
-                          "messageId":  "1515848648091500745",
-                          "updatedAt":  "2026-07-31T19:44:25"
-                      },
-    "pickem-status":  {
-                          "messageId":  "1515848672817188996",
-                          "updatedAt":  "2026-07-31T19:44:27"
-                      },
-    "chopped-status":  {
-                           "messageId":  "1515848701594308739",
-                           "updatedAt":  "2026-07-31T19:44:15"
-                       },
-    "sacrifice-status":  {
-                             "messageId":  "1515848727636611112",
-                             "updatedAt":  "2026-07-31T19:44:33"
-                         },
-    "dynasty-status":  {
-                           "messageId":  "1515848755826524230",
-                           "updatedAt":  "2026-07-31T19:44:23"
-                       },
-    "bbg-status":  {
-                       "messageId":  "1515848786017255564",
-                       "updatedAt":  "2026-07-31T19:44:09"
-                   },
-    "comanager-status":  {
-                             "messageId":  "1516477896171065525",
-                             "updatedAt":  "2026-07-31T19:44:17"
-                         },
-    "redraft32-status":  {
-                             "messageId":  "1516300994646904893",
-                             "updatedAt":  "2026-07-31T19:44:07"
-                         },
-    "league-directory-status":  {
-                                    "messageId":  "1515915805563293717",
-                                    "updatedAt":  "2026-06-14T22:13:08"
-                                },
-    "server-rules":  {
-                         "messageId":  "1515917412615196743",
-                         "updatedAt":  "2026-06-14T22:14:42"
-                     },
-    "constitution-index":  {
-                               "messageId":  "1515918519345221676",
-                               "threadId":  "1515918519345221676",
-                               "updatedAt":  "2026-06-14T22:19:06"
-                           },
-    "constitution-forum-posts":  {
-                                     "redraft":  {
-                                                     "messageId":  "1515919460681253035",
-                                                     "threadId":  "1515919460681253035",
-                                                     "updatedAt":  "2026-06-14T22:22:58"
-                                                 },
-                                     "redraft-bracket":  {
-                                                             "messageId":  "1515919464187559976",
-                                                             "threadId":  "1515919464187559976",
-                                                             "updatedAt":  "2026-06-14T22:22:58"
-                                                         },
-                                     "32-team-redraft":  {
-                                                             "messageId":  "1515919467517972481",
-                                                             "threadId":  "1515919467517972481",
-                                                             "updatedAt":  "2026-06-14T22:22:59"
-                                                         },
-                                     "co-manager-redraft":  {
-                                                                "messageId":  "1515919469803733072",
-                                                                "threadId":  "1515919469803733072",
-                                                                "updatedAt":  "2026-06-14T22:22:59"
-                                                            },
-                                     "sacrifice-redraft":  {
-                                                               "messageId":  "1515919472232370207",
-                                                               "threadId":  "1515919472232370207",
-                                                               "updatedAt":  "2026-06-14T22:22:59"
-                                                           },
-                                     "dynasty":  {
-                                                     "messageId":  "1515919474073538661",
-                                                     "threadId":  "1515919474073538661",
-                                                     "updatedAt":  "2026-06-14T22:23:00"
-                                                 },
-                                     "dynasty-bracket":  {
-                                                             "messageId":  "1515919475998724228",
-                                                             "threadId":  "1515919475998724228",
-                                                             "updatedAt":  "2026-06-14T22:23:00"
-                                                         },
-                                     "keeper":  {
-                                                    "messageId":  "1515919479018881125",
-                                                    "threadId":  "1515919479018881125",
-                                                    "updatedAt":  "2026-06-14T22:23:00"
-                                                },
-                                     "best-ball-union":  {
-                                                             "messageId":  "1515919481665487070",
-                                                             "threadId":  "1515919481665487070",
-                                                             "updatedAt":  "2026-06-14T22:23:01"
-                                                         },
-                                     "best-ball-gauntlet":  {
-                                                                "messageId":  "1515919484903358476",
-                                                                "threadId":  "1515919484903358476",
-                                                                "updatedAt":  "2026-06-14T22:23:01"
-                                                            },
-                                     "chopped":  {
-                                                     "messageId":  "1515919487625592993",
-                                                     "threadId":  "1515919487625592993",
-                                                     "updatedAt":  "2026-06-14T22:23:01"
-                                                 },
-                                     "pickem":  {
-                                                    "messageId":  "1515919489407909889",
-                                                    "threadId":  "1515919489407909889",
-                                                    "updatedAt":  "2026-06-14T22:23:02"
-                                                }
-                                 }
+  "redraft-bracket-status": {
+    "messageId": "1515833084753219665",
+    "groupId": "BRACKET-2026-1",
+    "updatedAt": "2026-12-14T07:37:07"
+  },
+  "redraft-status": {
+    "messageId": "1516478051683143923",
+    "updatedAt": "2026-12-14T07:37:09"
+  },
+  "dynasty-bracket-status": {
+    "messageId": "1515845386433200179",
+    "updatedAt": "2026-07-31T19:44:19"
+  },
+  "bbu-status": {
+    "messageId": "1515845390325383218",
+    "updatedAt": "2026-12-14T07:36:57"
+  },
+  "keeper-status": {
+    "messageId": "1515848648091500745",
+    "updatedAt": "2026-12-14T07:37:03"
+  },
+  "pickem-status": {
+    "messageId": "1515848672817188996",
+    "updatedAt": "2026-12-14T07:37:04"
+  },
+  "chopped-status": {
+    "messageId": "1515848701594308739",
+    "updatedAt": "2026-12-14T07:36:57"
+  },
+  "sacrifice-status": {
+    "messageId": "1515848727636611112",
+    "updatedAt": "2026-12-14T07:37:09"
+  },
+  "dynasty-status": {
+    "messageId": "1515848755826524230",
+    "updatedAt": "2026-12-14T07:37:03"
+  },
+  "bbg-status": {
+    "messageId": "1515848786017255564",
+    "updatedAt": "2026-12-14T07:36:49"
+  },
+  "comanager-status": {
+    "messageId": "1516477896171065525",
+    "updatedAt": "2026-12-14T07:36:58"
+  },
+  "redraft32-status": {
+    "messageId": "1516300994646904893",
+    "updatedAt": "2026-12-14T07:36:47"
+  },
+  "league-directory-status": {
+    "messageId": "1515915805563293717",
+    "updatedAt": "2026-06-14T22:13:08"
+  },
+  "server-rules": {
+    "messageId": "1515917412615196743",
+    "updatedAt": "2026-06-14T22:14:42"
+  },
+  "constitution-index": {
+    "messageId": "1515918519345221676",
+    "threadId": "1515918519345221676",
+    "updatedAt": "2026-06-14T22:19:06"
+  },
+  "constitution-forum-posts": {
+    "redraft": {
+      "messageId": "1515919460681253035",
+      "threadId": "1515919460681253035",
+      "updatedAt": "2026-06-14T22:22:58"
+    },
+    "redraft-bracket": {
+      "messageId": "1515919464187559976",
+      "threadId": "1515919464187559976",
+      "updatedAt": "2026-06-14T22:22:58"
+    },
+    "32-team-redraft": {
+      "messageId": "1515919467517972481",
+      "threadId": "1515919467517972481",
+      "updatedAt": "2026-06-14T22:22:59"
+    },
+    "co-manager-redraft": {
+      "messageId": "1515919469803733072",
+      "threadId": "1515919469803733072",
+      "updatedAt": "2026-06-14T22:22:59"
+    },
+    "sacrifice-redraft": {
+      "messageId": "1515919472232370207",
+      "threadId": "1515919472232370207",
+      "updatedAt": "2026-06-14T22:22:59"
+    },
+    "dynasty": {
+      "messageId": "1515919474073538661",
+      "threadId": "1515919474073538661",
+      "updatedAt": "2026-06-14T22:23:00"
+    },
+    "dynasty-bracket": {
+      "messageId": "1515919475998724228",
+      "threadId": "1515919475998724228",
+      "updatedAt": "2026-06-14T22:23:00"
+    },
+    "keeper": {
+      "messageId": "1515919479018881125",
+      "threadId": "1515919479018881125",
+      "updatedAt": "2026-06-14T22:23:00"
+    },
+    "best-ball-union": {
+      "messageId": "1515919481665487070",
+      "threadId": "1515919481665487070",
+      "updatedAt": "2026-06-14T22:23:01"
+    },
+    "best-ball-gauntlet": {
+      "messageId": "1515919484903358476",
+      "threadId": "1515919484903358476",
+      "updatedAt": "2026-06-14T22:23:01"
+    },
+    "chopped": {
+      "messageId": "1515919487625592993",
+      "threadId": "1515919487625592993",
+      "updatedAt": "2026-06-14T22:23:01"
+    },
+    "pickem": {
+      "messageId": "1515919489407909889",
+      "threadId": "1515919489407909889",
+      "updatedAt": "2026-06-14T22:23:02"
+    }
+  }
 }
