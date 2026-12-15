@@ -1,0 +1,32 @@
+name: Week 15 VBP playoff forum
+on:
+  push:
+    branches: ['ops/2026-12-15-round8']
+    paths: ['.github/workflows/vbp-round8-forum.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: redraft-bracket-discord-standings
+  cancel-in-progress: false
+jobs:
+  round8:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: vbp-week14-discord-state
+          run-id: '48114943840'
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/vbp-original-round16
+      - name: Verify four quarterfinals against Sleeper
+        env:
+          DISCORD_WEBHOOK_REDRAFT_BRACKET_PLAYOFFS: ${{ secrets.DISCORD_WEBHOOK_REDRAFT_BRACKET_PLAYOFFS }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          VBP_ROUND16_STATE: ${{ runner.temp }}/vbp-original-round16/vbp-week14-discord-state.json
+          VBP_QF_PUBLISH: 'false'
+        run: python3 -B scripts/publish-discord-round8-week15.py
