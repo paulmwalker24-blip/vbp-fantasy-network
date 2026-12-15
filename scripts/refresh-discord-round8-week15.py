@@ -111,7 +111,10 @@ def run():
             starter=v.owner(t['id'],t['id'])
             assert starter.get('content','').splitlines()[-1:]==payloads[0].splitlines()[-1:], 'Pinned quarterfinal starter marker differs'
             known[0]=starter
-            for message in posts('/channels/'+t['id']+'/messages'):
+            for summary in posts('/channels/'+t['id']+'/messages'):
+                if summary['id']==starter['id'] or summary.get('webhook_id')!=v.webhook_id:
+                    continue
+                message=v.owner(t['id'],summary['id'])
                 for n,s in list(enumerate(payloads))[1:]:
                     if message.get('content','').splitlines()[-1:]==s.splitlines()[-1:]:
                         assert n not in known and message.get('webhook_id')==v.webhook_id
