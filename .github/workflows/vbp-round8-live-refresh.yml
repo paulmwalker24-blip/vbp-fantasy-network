@@ -1,12 +1,13 @@
 name: VBP Round of 8 live refresh
 on:
   schedule:
-    # Week 15 game windows, in UTC. Off the hour to reduce queue congestion.
-    - cron: '2-57/5 1-5 18,22 12 *'
-    - cron: '2-57/5 21-23 19 12 *'
-    - cron: '2-57/5 0-5,18-23 20 12 *'
+    # Daily at 9:17 a.m. Central; keep final-score checks after the weekend.
+    - cron: '17 15 16-23 12 *'
+    # Start the five-minute cadence at Sunday's noon Central kickoff.
+    - cron: '2-57/5 18-23 20 12 *'
     - cron: '2-57/5 0-5 21 12 *'
-    - cron: '17 15 17,19,20,21,22,23 12 *'
+    # Monday night and immediately after, in UTC.
+    - cron: '2-57/5 1-5 22 12 *'
   workflow_dispatch:
     inputs:
       dry_run:
