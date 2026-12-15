@@ -1,56 +1,35 @@
-name: VBP Round of 8 live refresh
+name: VBP Round of 8 division notices (one time)
 on:
-  schedule:
-    # Daily at 9:17 a.m. Central; keep final-score checks after the weekend.
-    - cron: '17 15 16-23 12 *'
-    # Start the five-minute cadence at Sunday's noon Central kickoff.
-    - cron: '2-57/5 18-23 20 12 *'
-    - cron: '2-57/5 0-5 21 12 *'
-    # Monday night and immediately after, in UTC.
-    - cron: '2-57/5 1-5 22 12 *'
   workflow_dispatch:
     inputs:
-      dry_run:
-        type: boolean
-        default: true
+      channels:
+        description: "Verified channel IDs in Titan,Apex,Iron,Vanguard,Dominion order; blank = preview only"
+        type: string
+        default: ''
 permissions:
   contents: read
   actions: read
 concurrency:
-  group: redraft-bracket-discord-standings
+  group: vbp-round8-division-notices-dec15
   cancel-in-progress: false
 jobs:
-  round8:
+  division-notices:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - name: Check the Week 15 refresh window
-        id: window
-        shell: bash
-        run: |
-          now=$(date -u +%s)
-          start=$(date -u -d '2026-12-15 17:00:00 UTC' +%s)
-          end=$(date -u -d '2026-12-24 00:00:00 UTC' +%s)
-          if (( now >= start && now < end )); then
-            echo 'active=true' >> "$GITHUB_OUTPUT"
-          fi
       - uses: actions/checkout@v4
-        if: steps.window.outputs.active == 'true'
         with:
           persist-credentials: false
       - uses: actions/download-artifact@v4
-        if: steps.window.outputs.active == 'true'
         with:
           name: vbp-week14-discord-state
           run-id: '48114943840'
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/vbp-original-round16
-      - name: Refresh only the four published quarterfinals
-        if: steps.window.outputs.active == 'true'
+      - name: Verify and send division notices
         env:
           DISCORD_WEBHOOK_REDRAFT_BRACKET_PLAYOFFS: ${{ secrets.DISCORD_WEBHOOK_REDRAFT_BRACKET_PLAYOFFS }}
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           VBP_ROUND16_STATE: ${{ runner.temp }}/vbp-original-round16/vbp-week14-discord-state.json
-          VBP_QF_REFRESH_ONLY: 'true'
-          VBP_QF_PUBLISH: ${{ github.event_name == 'schedule' || !inputs.dry_run }}
-        run: python3 -B scripts/refresh-discord-round8-week15.py
+          VBP_DIVISION_CHANNELS: ${{ inputs.channels }}
+        run: python3 -B scripts/post-round8-division-notices.py
