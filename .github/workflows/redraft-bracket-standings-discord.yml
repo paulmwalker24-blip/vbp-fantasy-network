@@ -1,150 +1,41 @@
 name: Redraft Bracket Discord Standings
-
 on:
-  schedule:
-    - cron: "0 1 * * 2"
-      timezone: "America/Chicago"
-    - cron: "13 7 * * 2"
-      timezone: "America/Chicago"
-    # Playoff-only refreshes; keep official standings on their Tuesday schedule.
-    - cron: "13 7 * * 0,1,3,4,5,6"
-      timezone: "America/Chicago"
-    # Sunday 12:02–23:57 Central during the December playoff window.
-    # Use UTC and offset crowded :00/:05 schedules. The playoff window still gates every write.
-    - cron: "2-57/5 18-23 * * 0"
-    - cron: "2-57/5 0-5 * * 1"
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Refresh the ledger and preview the Discord standings without posting or committing."
-        required: false
         type: boolean
         default: true
       force_refresh:
-        description: "Rewrite the persistent Discord standings even when this snapshot is already current."
-        required: false
         type: boolean
         default: false
-
       playoff_only:
-        description: "Run just the Round of 16 playoff refresh; skip the standings card and ledger."
-        required: false
         type: boolean
         default: false
-
 permissions:
-  contents: write
+  contents: read
   actions: read
-
 concurrency:
   group: redraft-bracket-discord-standings
   cancel-in-progress: false
-
 jobs:
-  standings:
-    if: ${{ github.event_name == 'workflow_dispatch' || vars.DISCORD_REDRAFT_BRACKET_STANDINGS_ENABLED == 'true' }}
-    runs-on: windows-latest
-
+  round8:
+    if: ${{ github.ref_name == 'ops/2026-12-15-round8' && inputs.playoff_only && !inputs.force_refresh }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Check the 2026 playoff update window
-        id: playoff_window
-        shell: pwsh
-        run: |
-          # Round 2 is Week 14. Include Monday games and the normal postgame correction window.
-          # Never advance the bracket or restart the Week 13 publisher automatically.
-          $central = [TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([DateTime]::UtcNow, 'America/Chicago')
-          $active = $central -ge [datetime]'2026-12-10T00:00:00' -and $central -lt [datetime]'2026-12-17T00:00:00'
-          "active=$($active.ToString().ToLowerInvariant())" >> $env:GITHUB_OUTPUT
-
-      - name: Checkout
-        if: ${{ steps.playoff_window.outputs.active == 'true' || github.event_name == 'workflow_dispatch' || github.event.schedule == '0 1 * * 2' || github.event.schedule == '13 7 * * 2' }}
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
-          ref: main
-          fetch-depth: 0
-
-      - name: Refresh the official bracket ledger from Sleeper
-        if: ${{ inputs.playoff_only != true && ( steps.playoff_window.outputs.active == 'true' || github.event_name == 'workflow_dispatch' || github.event.schedule == '0 1 * * 2' || github.event.schedule == '13 7 * * 2' ) }}
-        shell: pwsh
-        run: |
-          powershell -NoProfile -ExecutionPolicy Bypass `
-            -File .\scripts\sync-bracket-ledger.ps1 `
-            -GroupIds BRACKET-2026-1
-
-      - name: Update the persistent Discord standings
-        if: ${{ inputs.playoff_only != true && ( github.event_name == 'workflow_dispatch' || github.event.schedule == '0 1 * * 2' || github.event.schedule == '13 7 * * 2' ) }}
-        shell: pwsh
-        env:
-          DISCORD_WEBHOOK_REDRAFT_BRACKET_STANDINGS: ${{ secrets.DISCORD_WEBHOOK_REDRAFT_BRACKET_STANDINGS }}
-        run: |
-          $args = @(
-            "-NoProfile", "-ExecutionPolicy", "Bypass",
-            "-File", ".\scripts\post-discord-redraft-bracket-standings.ps1"
-          )
-          if ("${{ github.event_name }}" -eq "workflow_dispatch" -and "${{ inputs.dry_run }}" -eq "true") {
-            $args += "-DryRun"
-          }
-          if ("${{ inputs.force_refresh }}" -eq "true") {
-            $args += "-ForceRefresh"
-          }
-          powershell @args
-
-      - name: Read original Round of 16 publication receipt
-        if: ${{ success() && steps.playoff_window.outputs.active == 'true' }}
-        uses: actions/download-artifact@v4
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
         with:
           name: vbp-week14-discord-state
           run-id: '48114943840'
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/vbp-original-round16
-
-      - name: Refresh Week 14 scores and rosters in the eight existing Round of 16 threads
-        if: ${{ success() && steps.playoff_window.outputs.active == 'true' }}
-        shell: pwsh
+      - name: Verify four quarterfinals against Sleeper
         env:
           DISCORD_WEBHOOK_REDRAFT_BRACKET_PLAYOFFS: ${{ secrets.DISCORD_WEBHOOK_REDRAFT_BRACKET_PLAYOFFS }}
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           VBP_ROUND16_STATE: ${{ runner.temp }}/vbp-original-round16/vbp-week14-discord-state.json
-          VBP_ROUND16_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
-        run: |
-          $central = [TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([DateTime]::UtcNow, 'America/Chicago')
-          $env:VBP_SNAPSHOT_TIME = $central.ToString('MMM dd, hh:mm tt') + ' CT'
-          python -B scripts/refresh-discord-round16-week14.py
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-
-      - name: Save the website ledger and Discord message state
-        if: ${{ inputs.playoff_only != true && ( always() && (steps.playoff_window.outputs.active == 'true' || github.event_name == 'workflow_dispatch' || github.event.schedule == '0 1 * * 2' || github.event.schedule == '13 7 * * 2') && (github.event_name != 'workflow_dispatch' || inputs.dry_run == false) ) }}
-        shell: pwsh
-        run: |
-          $paths = @(
-            "data/bracket-ledger.json",
-            "data/discord-redraft-bracket-standings-state.json",
-            "data/discord-bracket-playoffs-state.json",
-            "data/discord-bracket-matchups-state.json"
-          )
-          if (Test-Path 'data/bracket-playoff-field-2026.json') {
-            $paths += "data/bracket-playoff-field-2026.json"
-          }
-          git add -- $paths
-          git diff --cached --quiet
-          if ($LASTEXITCODE -eq 0) {
-            Write-Host "Bracket ledger and Discord standings state are already current."
-            exit 0
-          }
-
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update Redraft Bracket Discord standings"
-
-          $pushed = $false
-          foreach ($attempt in 1..4) {
-            git pull --rebase origin main
-            if ($LASTEXITCODE -ne 0) { throw "Could not rebase the standings update onto origin/main." }
-            git push origin HEAD:main
-            if ($LASTEXITCODE -eq 0) {
-              $pushed = $true
-              break
-            }
-            if ($attempt -lt 4) { Start-Sleep -Seconds (10 * $attempt) }
-          }
-          if (-not $pushed) { throw "Could not push the standings state after four attempts." }
+          VBP_QF_PUBLISH: ${{ !inputs.dry_run }}
+        run: python3 -B scripts/publish-discord-round8-week15.py
