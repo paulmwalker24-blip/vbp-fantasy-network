@@ -108,8 +108,11 @@ def run():
         known={}
         if found:
             t=found[0]; assert not t['thread_metadata'].get('locked')
+            starter=v.owner(t['id'],t['id'])
+            assert starter.get('content','').splitlines()[-1:]==payloads[0].splitlines()[-1:], 'Pinned quarterfinal starter marker differs'
+            known[0]=starter
             for message in posts('/channels/'+t['id']+'/messages'):
-                for n,s in enumerate(payloads):
+                for n,s in list(enumerate(payloads))[1:]:
                     if message.get('content','').splitlines()[-1:]==s.splitlines()[-1:]:
                         assert n not in known and message.get('webhook_id')==v.webhook_id
                         known[n]=message
