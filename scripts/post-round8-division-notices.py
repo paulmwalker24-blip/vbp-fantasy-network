@@ -34,6 +34,11 @@ for _,tid in qfs:
     assert t['parent_id']==v.forum and t['guild_id']==v.guild
 channels=v.d('/guilds/'+v.guild+'/channels')
 by_id={x['id']:x for x in channels}
+for c in channels:
+    print('INVENTORY',c['id'],c['type'],c.get('parent_id'),c['name'],flush=True)
+for c in v.d('/guilds/'+v.guild+'/threads/active')['threads']:
+    if not c['thread_metadata'].get('archived'):
+        print('ACTIVE',c['id'],c['type'],c.get('parent_id'),c['name'],flush=True)
 mapping=os.environ.get('VBP_DIVISION_CHANNELS','').strip()
 for x in channels:
     n=x.get('name','')
