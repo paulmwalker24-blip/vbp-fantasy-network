@@ -1,0 +1,55 @@
+name: VBP Round of 8 live refresh
+on:
+  schedule:
+    # Week 15 game windows, in UTC. Off the hour to reduce queue congestion.
+    - cron: '2-57/5 1-5 18,22 12 *'
+    - cron: '2-57/5 21-23 19 12 *'
+    - cron: '2-57/5 0-5,18-23 20 12 *'
+    - cron: '2-57/5 0-5 21 12 *'
+    - cron: '17 15 17,19,20,21,22,23 12 *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        type: boolean
+        default: true
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: redraft-bracket-discord-standings
+  cancel-in-progress: false
+jobs:
+  round8:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check the Week 15 refresh window
+        id: window
+        shell: bash
+        run: |
+          now=$(date -u +%s)
+          start=$(date -u -d '2026-12-15 17:00:00 UTC' +%s)
+          end=$(date -u -d '2026-12-24 00:00:00 UTC' +%s)
+          if (( now >= start && now < end )); then
+            echo 'active=true' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.window.outputs.active == 'true'
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        if: steps.window.outputs.active == 'true'
+        with:
+          name: vbp-week14-discord-state
+          run-id: '48114943840'
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/vbp-original-round16
+      - name: Refresh only the four published quarterfinals
+        if: steps.window.outputs.active == 'true'
+        env:
+          DISCORD_WEBHOOK_REDRAFT_BRACKET_PLAYOFFS: ${{ secrets.DISCORD_WEBHOOK_REDRAFT_BRACKET_PLAYOFFS }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          VBP_ROUND16_STATE: ${{ runner.temp }}/vbp-original-round16/vbp-week14-discord-state.json
+          VBP_QF_REFRESH_ONLY: 'true'
+          VBP_QF_PUBLISH: ${{ github.event_name == 'schedule' || !inputs.dry_run }}
+        run: python3 -B scripts/refresh-discord-round8-week15.py
