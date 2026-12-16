@@ -1,6 +1,7 @@
 {
-  "season": "2026",
-  "leagueCount": 15,
+  "overallPrize": 415,
+  "teamCount": 150,
+  "throughWeek": 14,
   "entries": [
     {
       "leagueRecordId": "BBU15",
@@ -1353,8 +1354,7 @@
       "sourceUrl": "https://api.sleeper.app/v1/league/1362480515533242368/rosters"
     }
   ],
-  "overallPrize": 415,
-  "verifiedAt": "2026-12-16T09:14:55.1795419Z",
-  "teamCount": 150,
-  "throughWeek": 14
+  "verifiedAt": "2026-12-16T21:52:49.8395373Z",
+  "season": "2026",
+  "leagueCount": 15
 }
