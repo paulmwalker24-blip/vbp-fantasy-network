@@ -1,4 +1,6 @@
 {
+  "season": "2026",
+  "leagueCount": 15,
   "entries": [
     {
       "leagueRecordId": "BBU15",
@@ -6,7 +8,7 @@
       "rosterId": 3,
       "manager": "Kribi",
       "teamName": "Shinigami",
-      "points": 1926.89,
+      "points": 2066.43,
       "sourceUrl": "https://api.sleeper.app/v1/league/1400552006992556032/rosters"
     },
     {
@@ -15,7 +17,7 @@
       "rosterId": 8,
       "manager": "digao1",
       "teamName": "Biebs",
-      "points": 1836.47,
+      "points": 2016.79,
       "sourceUrl": "https://api.sleeper.app/v1/league/1362480515533242368/rosters"
     },
     {
@@ -24,7 +26,7 @@
       "rosterId": 8,
       "manager": "crossthesea",
       "teamName": "crossthesea",
-      "points": 1811.04,
+      "points": 1980.37,
       "sourceUrl": "https://api.sleeper.app/v1/league/1339095371091017728/rosters"
     },
     {
@@ -33,7 +35,7 @@
       "rosterId": 2,
       "manager": "jakeejk",
       "teamName": "jakeejk",
-      "points": 1799.96,
+      "points": 1931.43,
       "sourceUrl": "https://api.sleeper.app/v1/league/1339095313704554496/rosters"
     },
     {
@@ -42,17 +44,8 @@
       "rosterId": 3,
       "manager": "BammBamKam",
       "teamName": "BammBamKam",
-      "points": 1769.76,
+      "points": 1913.49,
       "sourceUrl": "https://api.sleeper.app/v1/league/1395814066945036288/rosters"
-    },
-    {
-      "leagueRecordId": "BBU2",
-      "sleeperLeagueId": "1339095313704554496",
-      "rosterId": 7,
-      "manager": "WWWaldo",
-      "teamName": "Flagg Planters",
-      "points": 1741.49,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1339095313704554496/rosters"
     },
     {
       "leagueRecordId": "BBU6",
@@ -60,34 +53,25 @@
       "rosterId": 9,
       "manager": "KeyzerSoze12",
       "teamName": "KeyzerSoze12",
-      "points": 1702.21,
+      "points": 1866.00,
       "sourceUrl": "https://api.sleeper.app/v1/league/1362480393130868736/rosters"
     },
     {
-      "leagueRecordId": "BBU10",
-      "sleeperLeagueId": "1362480992765353984",
-      "rosterId": 8,
-      "manager": "pmorin57",
-      "teamName": "pmorin57",
-      "points": 1674.07,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1362480992765353984/rosters"
-    },
-    {
-      "leagueRecordId": "BBU1",
-      "sleeperLeagueId": "1339095209052508160",
-      "rosterId": 4,
-      "manager": "kj0116",
-      "teamName": "kj0116",
-      "points": 1672.62,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1339095209052508160/rosters"
+      "leagueRecordId": "BBU2",
+      "sleeperLeagueId": "1339095313704554496",
+      "rosterId": 7,
+      "manager": "WWWaldo",
+      "teamName": "Flagg Planters",
+      "points": 1860.58,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1339095313704554496/rosters"
     },
     {
       "leagueRecordId": "BBU12",
       "sleeperLeagueId": "1389361694546878464",
-      "rosterId": 1,
-      "manager": "heeshang",
-      "teamName": "heeshang",
-      "points": 1668.38,
+      "rosterId": 4,
+      "manager": "BammBamKam",
+      "teamName": "BammBamKam",
+      "points": 1834.86,
       "sourceUrl": "https://api.sleeper.app/v1/league/1389361694546878464/rosters"
     },
     {
@@ -96,107 +80,35 @@
       "rosterId": 6,
       "manager": "TryanboloneBB",
       "teamName": "8-bit Usain Bolt",
-      "points": 1663.01,
+      "points": 1805.54,
       "sourceUrl": "https://api.sleeper.app/v1/league/1362480515533242368/rosters"
-    },
-    {
-      "leagueRecordId": "BBU12",
-      "sleeperLeagueId": "1389361694546878464",
-      "rosterId": 4,
-      "manager": "BammBamKam",
-      "teamName": "BammBamKam",
-      "points": 1658.48,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1389361694546878464/rosters"
     },
     {
       "leagueRecordId": "BBU10",
       "sleeperLeagueId": "1362480992765353984",
-      "rosterId": 10,
-      "manager": "Imperialsalsa23",
-      "teamName": "Imperialsalsa23",
-      "points": 1657.47,
+      "rosterId": 8,
+      "manager": "pmorin57",
+      "teamName": "pmorin57",
+      "points": 1805.35,
       "sourceUrl": "https://api.sleeper.app/v1/league/1362480992765353984/rosters"
     },
     {
-      "leagueRecordId": "BBU9",
-      "sleeperLeagueId": "1362480857310302208",
-      "rosterId": 10,
-      "manager": "cokeboy99",
-      "teamName": "cokeboy99",
-      "points": 1654.76,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1362480857310302208/rosters"
-    },
-    {
-      "leagueRecordId": "BBU11",
-      "sleeperLeagueId": "1383933081991278592",
-      "rosterId": 7,
-      "manager": "ChairmenFantasy",
-      "teamName": "ChairmenFantasy",
-      "points": 1654.37,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1383933081991278592/rosters"
-    },
-    {
-      "leagueRecordId": "BBU7",
-      "sleeperLeagueId": "1362480515533242368",
-      "rosterId": 7,
-      "manager": "killemsoftly1",
-      "teamName": "Cheese Burger Lacy",
-      "points": 1647.76,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1362480515533242368/rosters"
+      "leagueRecordId": "BBU15",
+      "sleeperLeagueId": "1400552006992556032",
+      "rosterId": 4,
+      "manager": "TryanboloneBB",
+      "teamName": "TryanboloneBB",
+      "points": 1786.12,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1400552006992556032/rosters"
     },
     {
       "leagueRecordId": "BBU12",
       "sleeperLeagueId": "1389361694546878464",
-      "rosterId": 6,
-      "manager": "BynxBalls603",
-      "teamName": "BynxBalls603",
-      "points": 1643.28,
+      "rosterId": 1,
+      "manager": "heeshang",
+      "teamName": "heeshang",
+      "points": 1783.87,
       "sourceUrl": "https://api.sleeper.app/v1/league/1389361694546878464/rosters"
-    },
-    {
-      "leagueRecordId": "BBU9",
-      "sleeperLeagueId": "1362480857310302208",
-      "rosterId": 4,
-      "manager": "mkpconway",
-      "teamName": "mkpconway",
-      "points": 1638.91,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1362480857310302208/rosters"
-    },
-    {
-      "leagueRecordId": "BBU4",
-      "sleeperLeagueId": "1339095416859287552",
-      "rosterId": 7,
-      "manager": "Dropswitch",
-      "teamName": "Dropswitch",
-      "points": 1637.65,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1339095416859287552/rosters"
-    },
-    {
-      "leagueRecordId": "BBU1",
-      "sleeperLeagueId": "1339095209052508160",
-      "rosterId": 6,
-      "manager": "mguzz",
-      "teamName": "mguzz",
-      "points": 1637.17,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1339095209052508160/rosters"
-    },
-    {
-      "leagueRecordId": "BBU9",
-      "sleeperLeagueId": "1362480857310302208",
-      "rosterId": 3,
-      "manager": "JimmyWojo",
-      "teamName": "JimmyWojo",
-      "points": 1634.85,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1362480857310302208/rosters"
-    },
-    {
-      "leagueRecordId": "BBU14",
-      "sleeperLeagueId": "1395814066945036288",
-      "rosterId": 4,
-      "manager": "TryanboloneBB",
-      "teamName": "TryanboloneBB",
-      "points": 1632.79,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1395814066945036288/rosters"
     },
     {
       "leagueRecordId": "BBU3",
@@ -204,17 +116,17 @@
       "rosterId": 3,
       "manager": "Cameron74",
       "teamName": "Cameron74",
-      "points": 1628.66,
+      "points": 1779.30,
       "sourceUrl": "https://api.sleeper.app/v1/league/1339095371091017728/rosters"
     },
     {
-      "leagueRecordId": "BBU14",
-      "sleeperLeagueId": "1395814066945036288",
-      "rosterId": 9,
-      "manager": "SLKing17",
-      "teamName": "SLKing17",
-      "points": 1625.51,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1395814066945036288/rosters"
+      "leagueRecordId": "BBU10",
+      "sleeperLeagueId": "1362480992765353984",
+      "rosterId": 10,
+      "manager": "Imperialsalsa23",
+      "teamName": "Imperialsalsa23",
+      "points": 1777.98,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1362480992765353984/rosters"
     },
     {
       "leagueRecordId": "BBU5",
@@ -222,8 +134,62 @@
       "rosterId": 1,
       "manager": "PickleRick702",
       "teamName": "PickleRick702",
-      "points": 1625.34,
+      "points": 1777.62,
       "sourceUrl": "https://api.sleeper.app/v1/league/1339095453291003904/rosters"
+    },
+    {
+      "leagueRecordId": "BBU1",
+      "sleeperLeagueId": "1339095209052508160",
+      "rosterId": 4,
+      "manager": "kj0116",
+      "teamName": "kj0116",
+      "points": 1775.26,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1339095209052508160/rosters"
+    },
+    {
+      "leagueRecordId": "BBU4",
+      "sleeperLeagueId": "1339095416859287552",
+      "rosterId": 7,
+      "manager": "Dropswitch",
+      "teamName": "Playoffs bracket",
+      "points": 1769.08,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1339095416859287552/rosters"
+    },
+    {
+      "leagueRecordId": "BBU12",
+      "sleeperLeagueId": "1389361694546878464",
+      "rosterId": 5,
+      "manager": "abettertime",
+      "teamName": "Just keep swimming ",
+      "points": 1765.91,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1389361694546878464/rosters"
+    },
+    {
+      "leagueRecordId": "BBU13",
+      "sleeperLeagueId": "1392580936901611520",
+      "rosterId": 3,
+      "manager": "DSnyder5",
+      "teamName": "DSnyder5",
+      "points": 1765.50,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1392580936901611520/rosters"
+    },
+    {
+      "leagueRecordId": "BBU11",
+      "sleeperLeagueId": "1383933081991278592",
+      "rosterId": 7,
+      "manager": "ChairmenFantasy",
+      "teamName": "ChairmenFantasy",
+      "points": 1761.46,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1383933081991278592/rosters"
+    },
+    {
+      "leagueRecordId": "BBU9",
+      "sleeperLeagueId": "1362480857310302208",
+      "rosterId": 10,
+      "manager": "cokeboy99",
+      "teamName": "cokeboy99",
+      "points": 1760.24,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1362480857310302208/rosters"
     },
     {
       "leagueRecordId": "BBU4",
@@ -231,8 +197,80 @@
       "rosterId": 5,
       "manager": "Isurus33",
       "teamName": "Isurus33",
-      "points": 1624.71,
+      "points": 1759.69,
       "sourceUrl": "https://api.sleeper.app/v1/league/1339095416859287552/rosters"
+    },
+    {
+      "leagueRecordId": "BBU9",
+      "sleeperLeagueId": "1362480857310302208",
+      "rosterId": 4,
+      "manager": "mkpconway",
+      "teamName": "mkpconway",
+      "points": 1758.14,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1362480857310302208/rosters"
+    },
+    {
+      "leagueRecordId": "BBU7",
+      "sleeperLeagueId": "1362480515533242368",
+      "rosterId": 7,
+      "manager": "killemsoftly1",
+      "teamName": "Cheese Burger Lacy",
+      "points": 1756.21,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1362480515533242368/rosters"
+    },
+    {
+      "leagueRecordId": "BBU5",
+      "sleeperLeagueId": "1339095453291003904",
+      "rosterId": 8,
+      "manager": "OmahaaaSet",
+      "teamName": "OmahaaaSet$10",
+      "points": 1749.50,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1339095453291003904/rosters"
+    },
+    {
+      "leagueRecordId": "BBU1",
+      "sleeperLeagueId": "1339095209052508160",
+      "rosterId": 6,
+      "manager": "mguzz",
+      "teamName": "mguzz",
+      "points": 1749.41,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1339095209052508160/rosters"
+    },
+    {
+      "leagueRecordId": "BBU12",
+      "sleeperLeagueId": "1389361694546878464",
+      "rosterId": 6,
+      "manager": "BynxBalls603",
+      "teamName": "BynxBalls603",
+      "points": 1748.00,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1389361694546878464/rosters"
+    },
+    {
+      "leagueRecordId": "BBU14",
+      "sleeperLeagueId": "1395814066945036288",
+      "rosterId": 9,
+      "manager": "SLKing17",
+      "teamName": "SLKing17",
+      "points": 1746.09,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1395814066945036288/rosters"
+    },
+    {
+      "leagueRecordId": "BBU9",
+      "sleeperLeagueId": "1362480857310302208",
+      "rosterId": 3,
+      "manager": "JimmyWojo",
+      "teamName": "JimmyWojo",
+      "points": 1745.26,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1362480857310302208/rosters"
+    },
+    {
+      "leagueRecordId": "BBU13",
+      "sleeperLeagueId": "1392580936901611520",
+      "rosterId": 1,
+      "manager": "TeamRONQ",
+      "teamName": "TeamRONQ",
+      "points": 1736.00,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1392580936901611520/rosters"
     },
     {
       "leagueRecordId": "BBU4",
@@ -240,7 +278,7 @@
       "rosterId": 6,
       "manager": "mdogsizzle",
       "teamName": "mdogsizzle",
-      "points": 1619.72,
+      "points": 1733.80,
       "sourceUrl": "https://api.sleeper.app/v1/league/1339095416859287552/rosters"
     },
     {
@@ -249,71 +287,17 @@
       "rosterId": 8,
       "manager": "Donny01",
       "teamName": "Donny01",
-      "points": 1617.45,
+      "points": 1730.09,
       "sourceUrl": "https://api.sleeper.app/v1/league/1362480857310302208/rosters"
     },
     {
-      "leagueRecordId": "BBU12",
-      "sleeperLeagueId": "1389361694546878464",
-      "rosterId": 5,
-      "manager": "abettertime",
-      "teamName": "abettertime",
-      "points": 1614.98,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1389361694546878464/rosters"
-    },
-    {
-      "leagueRecordId": "BBU13",
-      "sleeperLeagueId": "1392580936901611520",
-      "rosterId": 3,
-      "manager": "DSnyder5",
-      "teamName": "DSnyder5",
-      "points": 1613.74,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1392580936901611520/rosters"
-    },
-    {
-      "leagueRecordId": "BBU6",
-      "sleeperLeagueId": "1362480393130868736",
-      "rosterId": 3,
-      "manager": "Tacious00",
-      "teamName": "Tacious00",
-      "points": 1612.16,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1362480393130868736/rosters"
-    },
-    {
-      "leagueRecordId": "BBU11",
-      "sleeperLeagueId": "1383933081991278592",
-      "rosterId": 10,
-      "manager": "StickyPicky",
-      "teamName": "StickyPicky",
-      "points": 1604.74,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1383933081991278592/rosters"
-    },
-    {
-      "leagueRecordId": "BBU15",
-      "sleeperLeagueId": "1400552006992556032",
+      "leagueRecordId": "BBU14",
+      "sleeperLeagueId": "1395814066945036288",
       "rosterId": 4,
       "manager": "TryanboloneBB",
       "teamName": "TryanboloneBB",
-      "points": 1603.14,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1400552006992556032/rosters"
-    },
-    {
-      "leagueRecordId": "BBU4",
-      "sleeperLeagueId": "1339095416859287552",
-      "rosterId": 8,
-      "manager": "Cameron74",
-      "teamName": "Cameron74",
-      "points": 1601.51,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1339095416859287552/rosters"
-    },
-    {
-      "leagueRecordId": "BBU2",
-      "sleeperLeagueId": "1339095313704554496",
-      "rosterId": 8,
-      "manager": "SnoopDerek",
-      "teamName": "SnoopDerek",
-      "points": 1601.09,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1339095313704554496/rosters"
+      "points": 1729.47,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1395814066945036288/rosters"
     },
     {
       "leagueRecordId": "BBU1",
@@ -321,35 +305,53 @@
       "rosterId": 8,
       "manager": "jessegambo",
       "teamName": "jessegambo",
-      "points": 1599.11,
+      "points": 1726.17,
       "sourceUrl": "https://api.sleeper.app/v1/league/1339095209052508160/rosters"
     },
     {
-      "leagueRecordId": "BBU13",
-      "sleeperLeagueId": "1392580936901611520",
-      "rosterId": 1,
-      "manager": "TeamRONQ",
-      "teamName": "TeamRONQ",
-      "points": 1598.21,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1392580936901611520/rosters"
-    },
-    {
-      "leagueRecordId": "BBU13",
-      "sleeperLeagueId": "1392580936901611520",
+      "leagueRecordId": "BBU11",
+      "sleeperLeagueId": "1383933081991278592",
       "rosterId": 10,
-      "manager": "BRWNCURSE",
-      "teamName": "BRWNCURSE",
-      "points": 1597.82,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1392580936901611520/rosters"
+      "manager": "StickyPicky",
+      "teamName": "StickyPicky",
+      "points": 1725.50,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1383933081991278592/rosters"
     },
     {
-      "leagueRecordId": "BBU5",
-      "sleeperLeagueId": "1339095453291003904",
+      "leagueRecordId": "BBU1",
+      "sleeperLeagueId": "1339095209052508160",
+      "rosterId": 3,
+      "manager": "jakeejk",
+      "teamName": "jakeejk",
+      "points": 1721.39,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1339095209052508160/rosters"
+    },
+    {
+      "leagueRecordId": "BBU2",
+      "sleeperLeagueId": "1339095313704554496",
+      "rosterId": 3,
+      "manager": "bryanb460",
+      "teamName": "bryanb460",
+      "points": 1720.41,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1339095313704554496/rosters"
+    },
+    {
+      "leagueRecordId": "BBU2",
+      "sleeperLeagueId": "1339095313704554496",
       "rosterId": 8,
-      "manager": "OmahaaaSet",
-      "teamName": "OmahaaaSet$10",
-      "points": 1597.67,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1339095453291003904/rosters"
+      "manager": "SnoopDerek",
+      "teamName": "SnoopDerek",
+      "points": 1716.35,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1339095313704554496/rosters"
+    },
+    {
+      "leagueRecordId": "BBU6",
+      "sleeperLeagueId": "1362480393130868736",
+      "rosterId": 3,
+      "manager": "Tacious00",
+      "teamName": "Tacious00",
+      "points": 1712.38,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1362480393130868736/rosters"
     },
     {
       "leagueRecordId": "BBU15",
@@ -357,7 +359,79 @@
       "rosterId": 6,
       "manager": "hwright0490",
       "teamName": "hwright0490",
-      "points": 1596.81,
+      "points": 1708.59,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1400552006992556032/rosters"
+    },
+    {
+      "leagueRecordId": "BBU1",
+      "sleeperLeagueId": "1339095209052508160",
+      "rosterId": 7,
+      "manager": "Adamgrifki",
+      "teamName": "Adamgrifki",
+      "points": 1707.98,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1339095209052508160/rosters"
+    },
+    {
+      "leagueRecordId": "BBU13",
+      "sleeperLeagueId": "1392580936901611520",
+      "rosterId": 10,
+      "manager": "BRWNCURSE",
+      "teamName": "BRWNCURSE",
+      "points": 1701.75,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1392580936901611520/rosters"
+    },
+    {
+      "leagueRecordId": "BBU6",
+      "sleeperLeagueId": "1362480393130868736",
+      "rosterId": 5,
+      "manager": "swampraider",
+      "teamName": "swampraider",
+      "points": 1693.99,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1362480393130868736/rosters"
+    },
+    {
+      "leagueRecordId": "BBU4",
+      "sleeperLeagueId": "1339095416859287552",
+      "rosterId": 8,
+      "manager": "Cameron74",
+      "teamName": "Cameron74",
+      "points": 1691.96,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1339095416859287552/rosters"
+    },
+    {
+      "leagueRecordId": "BBU10",
+      "sleeperLeagueId": "1362480992765353984",
+      "rosterId": 4,
+      "manager": "Christian5838",
+      "teamName": "Christian5838",
+      "points": 1691.07,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1362480992765353984/rosters"
+    },
+    {
+      "leagueRecordId": "BBU9",
+      "sleeperLeagueId": "1362480857310302208",
+      "rosterId": 9,
+      "manager": "XWILL07",
+      "teamName": "XWILL07",
+      "points": 1688.35,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1362480857310302208/rosters"
+    },
+    {
+      "leagueRecordId": "BBU9",
+      "sleeperLeagueId": "1362480857310302208",
+      "rosterId": 2,
+      "manager": "Tacious00",
+      "teamName": "Tacious00",
+      "points": 1684.73,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1362480857310302208/rosters"
+    },
+    {
+      "leagueRecordId": "BBU15",
+      "sleeperLeagueId": "1400552006992556032",
+      "rosterId": 5,
+      "manager": "Danield13",
+      "teamName": "Danield13",
+      "points": 1682.56,
       "sourceUrl": "https://api.sleeper.app/v1/league/1400552006992556032/rosters"
     },
     {
@@ -366,44 +440,8 @@
       "rosterId": 2,
       "manager": "JimmyWojo",
       "teamName": "JimmyWojo",
-      "points": 1589.59,
+      "points": 1682.30,
       "sourceUrl": "https://api.sleeper.app/v1/league/1362480992765353984/rosters"
-    },
-    {
-      "leagueRecordId": "BBU2",
-      "sleeperLeagueId": "1339095313704554496",
-      "rosterId": 3,
-      "manager": "bryanb460",
-      "teamName": "bryanb460",
-      "points": 1584.28,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1339095313704554496/rosters"
-    },
-    {
-      "leagueRecordId": "BBU1",
-      "sleeperLeagueId": "1339095209052508160",
-      "rosterId": 3,
-      "manager": "jakeejk",
-      "teamName": "jakeejk",
-      "points": 1574.61,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1339095209052508160/rosters"
-    },
-    {
-      "leagueRecordId": "BBU6",
-      "sleeperLeagueId": "1362480393130868736",
-      "rosterId": 5,
-      "manager": "swampraider",
-      "teamName": "swampraider",
-      "points": 1572.41,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1362480393130868736/rosters"
-    },
-    {
-      "leagueRecordId": "BBU15",
-      "sleeperLeagueId": "1400552006992556032",
-      "rosterId": 5,
-      "manager": "Danield13",
-      "teamName": "Danield13",
-      "points": 1567.08,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1400552006992556032/rosters"
     },
     {
       "leagueRecordId": "BBU8",
@@ -411,8 +449,17 @@
       "rosterId": 10,
       "manager": "Pitterpatta",
       "teamName": "Pitterpatta",
-      "points": 1566.72,
+      "points": 1680.65,
       "sourceUrl": "https://api.sleeper.app/v1/league/1362480638808064000/rosters"
+    },
+    {
+      "leagueRecordId": "BBU4",
+      "sleeperLeagueId": "1339095416859287552",
+      "rosterId": 3,
+      "manager": "PickleRick702",
+      "teamName": "PickleRick702",
+      "points": 1678.99,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1339095416859287552/rosters"
     },
     {
       "leagueRecordId": "BBU6",
@@ -420,35 +467,8 @@
       "rosterId": 8,
       "manager": "nordy0",
       "teamName": "Nordy($10)",
-      "points": 1566.61,
+      "points": 1676.50,
       "sourceUrl": "https://api.sleeper.app/v1/league/1362480393130868736/rosters"
-    },
-    {
-      "leagueRecordId": "BBU8",
-      "sleeperLeagueId": "1362480638808064000",
-      "rosterId": 1,
-      "manager": "DSnyder5",
-      "teamName": "DSnyder5",
-      "points": 1562.77,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1362480638808064000/rosters"
-    },
-    {
-      "leagueRecordId": "BBU1",
-      "sleeperLeagueId": "1339095209052508160",
-      "rosterId": 7,
-      "manager": "Adamgrifki",
-      "teamName": "Adamgrifki",
-      "points": 1555.75,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1339095209052508160/rosters"
-    },
-    {
-      "leagueRecordId": "BBU10",
-      "sleeperLeagueId": "1362480992765353984",
-      "rosterId": 4,
-      "manager": "Christian5838",
-      "teamName": "Christian5838",
-      "points": 1554.79,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1362480992765353984/rosters"
     },
     {
       "leagueRecordId": "BBU11",
@@ -456,107 +476,17 @@
       "rosterId": 8,
       "manager": "VinsBroPaul",
       "teamName": "VinsBroPaul",
-      "points": 1553.88,
+      "points": 1672.10,
       "sourceUrl": "https://api.sleeper.app/v1/league/1383933081991278592/rosters"
-    },
-    {
-      "leagueRecordId": "BBU7",
-      "sleeperLeagueId": "1362480515533242368",
-      "rosterId": 9,
-      "manager": "TySegall",
-      "teamName": "TySegall",
-      "points": 1553.32,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1362480515533242368/rosters"
-    },
-    {
-      "leagueRecordId": "BBU5",
-      "sleeperLeagueId": "1339095453291003904",
-      "rosterId": 9,
-      "manager": "fatty17",
-      "teamName": "fatty17",
-      "points": 1550.25,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1339095453291003904/rosters"
-    },
-    {
-      "leagueRecordId": "BBU9",
-      "sleeperLeagueId": "1362480857310302208",
-      "rosterId": 2,
-      "manager": "Tacious00",
-      "teamName": "Tacious00",
-      "points": 1549.72,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1362480857310302208/rosters"
-    },
-    {
-      "leagueRecordId": "BBU4",
-      "sleeperLeagueId": "1339095416859287552",
-      "rosterId": 3,
-      "manager": "PickleRick702",
-      "teamName": "PickleRick702",
-      "points": 1549.46,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1339095416859287552/rosters"
-    },
-    {
-      "leagueRecordId": "BBU9",
-      "sleeperLeagueId": "1362480857310302208",
-      "rosterId": 9,
-      "manager": "XWILL07",
-      "teamName": "XWILL07",
-      "points": 1548.31,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1362480857310302208/rosters"
     },
     {
       "leagueRecordId": "BBU8",
       "sleeperLeagueId": "1362480638808064000",
-      "rosterId": 6,
-      "manager": "Gumorak",
-      "teamName": "Gumorak",
-      "points": 1545.72,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1362480638808064000/rosters"
-    },
-    {
-      "leagueRecordId": "BBU3",
-      "sleeperLeagueId": "1339095371091017728",
-      "rosterId": 4,
-      "manager": "gunnar21",
-      "teamName": "gunnar21",
-      "points": 1544.59,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1339095371091017728/rosters"
-    },
-    {
-      "leagueRecordId": "BBU3",
-      "sleeperLeagueId": "1339095371091017728",
-      "rosterId": 2,
-      "manager": "Dropswitch",
-      "teamName": "Dropswitch",
-      "points": 1543.71,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1339095371091017728/rosters"
-    },
-    {
-      "leagueRecordId": "BBU15",
-      "sleeperLeagueId": "1400552006992556032",
       "rosterId": 1,
-      "manager": "VinsBroPaul",
-      "teamName": "VinsBroPaul",
-      "points": 1538.49,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1400552006992556032/rosters"
-    },
-    {
-      "leagueRecordId": "BBU15",
-      "sleeperLeagueId": "1400552006992556032",
-      "rosterId": 7,
       "manager": "DSnyder5",
       "teamName": "DSnyder5",
-      "points": 1536.79,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1400552006992556032/rosters"
-    },
-    {
-      "leagueRecordId": "BBU14",
-      "sleeperLeagueId": "1395814066945036288",
-      "rosterId": 1,
-      "manager": "erdeme",
-      "teamName": "erdeme",
-      "points": 1531.92,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1395814066945036288/rosters"
+      "points": 1669.31,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1362480638808064000/rosters"
     },
     {
       "leagueRecordId": "BBU8",
@@ -564,62 +494,17 @@
       "rosterId": 7,
       "manager": "TampaRaiderFan",
       "teamName": "TampaRaiderFan",
-      "points": 1527.20,
+      "points": 1667.54,
       "sourceUrl": "https://api.sleeper.app/v1/league/1362480638808064000/rosters"
     },
     {
-      "leagueRecordId": "BBU5",
-      "sleeperLeagueId": "1339095453291003904",
-      "rosterId": 4,
-      "manager": "odaroloc",
-      "teamName": "odaroloc",
-      "points": 1526.62,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1339095453291003904/rosters"
-    },
-    {
-      "leagueRecordId": "BBU5",
-      "sleeperLeagueId": "1339095453291003904",
-      "rosterId": 6,
-      "manager": "Isurus33",
-      "teamName": "Isurus33",
-      "points": 1525.01,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1339095453291003904/rosters"
-    },
-    {
-      "leagueRecordId": "BBU6",
-      "sleeperLeagueId": "1362480393130868736",
+      "leagueRecordId": "BBU3",
+      "sleeperLeagueId": "1339095371091017728",
       "rosterId": 2,
-      "manager": "HopscotchDaisy",
-      "teamName": "HopscotchDaisy",
-      "points": 1523.09,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1362480393130868736/rosters"
-    },
-    {
-      "leagueRecordId": "BBU5",
-      "sleeperLeagueId": "1339095453291003904",
-      "rosterId": 5,
-      "manager": "ZiggyAwesomeX",
-      "teamName": "ZiggyAwesomeX",
-      "points": 1520.49,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1339095453291003904/rosters"
-    },
-    {
-      "leagueRecordId": "BBU11",
-      "sleeperLeagueId": "1383933081991278592",
-      "rosterId": 5,
-      "manager": "PickleRick702",
-      "teamName": "PickleRick702",
-      "points": 1519.58,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1383933081991278592/rosters"
-    },
-    {
-      "leagueRecordId": "BBU7",
-      "sleeperLeagueId": "1362480515533242368",
-      "rosterId": 10,
-      "manager": "VinsBroPaul",
-      "teamName": "VinsBroPaul",
-      "points": 1516.70,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1362480515533242368/rosters"
+      "manager": "Dropswitch",
+      "teamName": "Playoffs bracket",
+      "points": 1661.79,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1339095371091017728/rosters"
     },
     {
       "leagueRecordId": "BBU6",
@@ -627,26 +512,17 @@
       "rosterId": 6,
       "manager": "hankburnem",
       "teamName": "Slot 3",
-      "points": 1515.94,
+      "points": 1658.70,
       "sourceUrl": "https://api.sleeper.app/v1/league/1362480393130868736/rosters"
     },
     {
-      "leagueRecordId": "BBU14",
-      "sleeperLeagueId": "1395814066945036288",
-      "rosterId": 2,
-      "manager": "pmzet",
-      "teamName": "pmzet",
-      "points": 1515.16,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1395814066945036288/rosters"
-    },
-    {
-      "leagueRecordId": "BBU13",
-      "sleeperLeagueId": "1392580936901611520",
-      "rosterId": 4,
-      "manager": "sumbrad",
-      "teamName": "sumbrad",
-      "points": 1508.36,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1392580936901611520/rosters"
+      "leagueRecordId": "BBU5",
+      "sleeperLeagueId": "1339095453291003904",
+      "rosterId": 6,
+      "manager": "Isurus33",
+      "teamName": "Isurus33",
+      "points": 1656.77,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1339095453291003904/rosters"
     },
     {
       "leagueRecordId": "BBU11",
@@ -654,44 +530,44 @@
       "rosterId": 4,
       "manager": "weatherman172",
       "teamName": "weatherman172",
-      "points": 1505.88,
+      "points": 1656.35,
       "sourceUrl": "https://api.sleeper.app/v1/league/1383933081991278592/rosters"
     },
     {
-      "leagueRecordId": "BBU10",
-      "sleeperLeagueId": "1362480992765353984",
+      "leagueRecordId": "BBU15",
+      "sleeperLeagueId": "1400552006992556032",
       "rosterId": 1,
-      "manager": "DSnyder5",
-      "teamName": "DSnyder5",
-      "points": 1505.50,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1362480992765353984/rosters"
+      "manager": "VinsBroPaul",
+      "teamName": "VinsBroPaul",
+      "points": 1652.20,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1400552006992556032/rosters"
     },
     {
-      "leagueRecordId": "BBU8",
-      "sleeperLeagueId": "1362480638808064000",
-      "rosterId": 8,
-      "manager": "GSH46",
-      "teamName": "GSH46",
-      "points": 1501.70,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1362480638808064000/rosters"
+      "leagueRecordId": "BBU7",
+      "sleeperLeagueId": "1362480515533242368",
+      "rosterId": 9,
+      "manager": "TySegall",
+      "teamName": "TySegall",
+      "points": 1651.66,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1362480515533242368/rosters"
     },
     {
-      "leagueRecordId": "BBU8",
-      "sleeperLeagueId": "1362480638808064000",
-      "rosterId": 3,
-      "manager": "mkpconway",
-      "teamName": "mkpconway",
-      "points": 1499.84,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1362480638808064000/rosters"
+      "leagueRecordId": "BBU14",
+      "sleeperLeagueId": "1395814066945036288",
+      "rosterId": 1,
+      "manager": "erdeme",
+      "teamName": "erdeme",
+      "points": 1646.11,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1395814066945036288/rosters"
     },
     {
-      "leagueRecordId": "BBU2",
-      "sleeperLeagueId": "1339095313704554496",
-      "rosterId": 10,
-      "manager": "OutlawReturns",
-      "teamName": "🔴",
-      "points": 1497.16,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1339095313704554496/rosters"
+      "leagueRecordId": "BBU3",
+      "sleeperLeagueId": "1339095371091017728",
+      "rosterId": 4,
+      "manager": "gunnar21",
+      "teamName": "gunnar21",
+      "points": 1642.03,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1339095371091017728/rosters"
     },
     {
       "leagueRecordId": "BBU4",
@@ -699,62 +575,35 @@
       "rosterId": 10,
       "manager": "OmahaaaSet",
       "teamName": "OmahaaaSet$10",
-      "points": 1494.22,
+      "points": 1636.93,
       "sourceUrl": "https://api.sleeper.app/v1/league/1339095416859287552/rosters"
     },
     {
-      "leagueRecordId": "BBU9",
-      "sleeperLeagueId": "1362480857310302208",
-      "rosterId": 1,
-      "manager": "DSnyder5",
-      "teamName": "DSnyder5",
-      "points": 1493.51,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1362480857310302208/rosters"
+      "leagueRecordId": "BBU8",
+      "sleeperLeagueId": "1362480638808064000",
+      "rosterId": 8,
+      "manager": "GSH46",
+      "teamName": "GSH46",
+      "points": 1635.84,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1362480638808064000/rosters"
     },
     {
-      "leagueRecordId": "BBU1",
-      "sleeperLeagueId": "1339095209052508160",
-      "rosterId": 1,
-      "manager": "HopscotchDaisy",
-      "teamName": "HopscotchDaisy",
-      "points": 1491.84,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1339095209052508160/rosters"
-    },
-    {
-      "leagueRecordId": "BBU13",
-      "sleeperLeagueId": "1392580936901611520",
-      "rosterId": 7,
-      "manager": "vareska",
-      "teamName": "vareska",
-      "points": 1490.89,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1392580936901611520/rosters"
-    },
-    {
-      "leagueRecordId": "BBU11",
-      "sleeperLeagueId": "1383933081991278592",
-      "rosterId": 2,
-      "manager": "ZoZ0mBi3",
-      "teamName": "ZoZ0mBi3",
-      "points": 1486.23,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1383933081991278592/rosters"
-    },
-    {
-      "leagueRecordId": "BBU13",
-      "sleeperLeagueId": "1392580936901611520",
+      "leagueRecordId": "BBU5",
+      "sleeperLeagueId": "1339095453291003904",
       "rosterId": 5,
-      "manager": "swampraider",
-      "teamName": "swampraider",
-      "points": 1484.94,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1392580936901611520/rosters"
+      "manager": "ZiggyAwesomeX",
+      "teamName": "ZiggyAwesomeX",
+      "points": 1635.82,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1339095453291003904/rosters"
     },
     {
-      "leagueRecordId": "BBU12",
-      "sleeperLeagueId": "1389361694546878464",
-      "rosterId": 10,
-      "manager": "hwright0490",
-      "teamName": "hwright0490",
-      "points": 1483.32,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1389361694546878464/rosters"
+      "leagueRecordId": "BBU5",
+      "sleeperLeagueId": "1339095453291003904",
+      "rosterId": 9,
+      "manager": "fatty17",
+      "teamName": "fatty17",
+      "points": 1635.23,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1339095453291003904/rosters"
     },
     {
       "leagueRecordId": "BBU12",
@@ -762,17 +611,44 @@
       "rosterId": 2,
       "manager": "jokers6699",
       "teamName": "10-JWBB-66",
-      "points": 1477.75,
+      "points": 1632.36,
       "sourceUrl": "https://api.sleeper.app/v1/league/1389361694546878464/rosters"
     },
     {
-      "leagueRecordId": "BBU13",
-      "sleeperLeagueId": "1392580936901611520",
-      "rosterId": 9,
-      "manager": "OprahsTeddyBear",
-      "teamName": "OprahsTeddyBear",
-      "points": 1475.84,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1392580936901611520/rosters"
+      "leagueRecordId": "BBU14",
+      "sleeperLeagueId": "1395814066945036288",
+      "rosterId": 2,
+      "manager": "pmzet",
+      "teamName": "pmzet",
+      "points": 1631.90,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1395814066945036288/rosters"
+    },
+    {
+      "leagueRecordId": "BBU8",
+      "sleeperLeagueId": "1362480638808064000",
+      "rosterId": 6,
+      "manager": "Gumorak",
+      "teamName": "Gumorak",
+      "points": 1631.25,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1362480638808064000/rosters"
+    },
+    {
+      "leagueRecordId": "BBU11",
+      "sleeperLeagueId": "1383933081991278592",
+      "rosterId": 5,
+      "manager": "PickleRick702",
+      "teamName": "PickleRick702",
+      "points": 1629.46,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1383933081991278592/rosters"
+    },
+    {
+      "leagueRecordId": "BBU15",
+      "sleeperLeagueId": "1400552006992556032",
+      "rosterId": 7,
+      "manager": "DSnyder5",
+      "teamName": "DSnyder5",
+      "points": 1623.24,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1400552006992556032/rosters"
     },
     {
       "leagueRecordId": "BBU14",
@@ -780,17 +656,62 @@
       "rosterId": 8,
       "manager": "odaroloc",
       "teamName": "odaroloc",
-      "points": 1474.03,
+      "points": 1620.48,
       "sourceUrl": "https://api.sleeper.app/v1/league/1395814066945036288/rosters"
     },
     {
-      "leagueRecordId": "BBU3",
-      "sleeperLeagueId": "1339095371091017728",
+      "leagueRecordId": "BBU5",
+      "sleeperLeagueId": "1339095453291003904",
+      "rosterId": 4,
+      "manager": "odaroloc",
+      "teamName": "odaroloc",
+      "points": 1618.23,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1339095453291003904/rosters"
+    },
+    {
+      "leagueRecordId": "BBU7",
+      "sleeperLeagueId": "1362480515533242368",
+      "rosterId": 10,
+      "manager": "VinsBroPaul",
+      "teamName": "VinsBroPaul",
+      "points": 1617.61,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1362480515533242368/rosters"
+    },
+    {
+      "leagueRecordId": "BBU6",
+      "sleeperLeagueId": "1362480393130868736",
+      "rosterId": 2,
+      "manager": "HopscotchDaisy",
+      "teamName": "HopscotchDaisy",
+      "points": 1614.82,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1362480393130868736/rosters"
+    },
+    {
+      "leagueRecordId": "BBU10",
+      "sleeperLeagueId": "1362480992765353984",
+      "rosterId": 1,
+      "manager": "DSnyder5",
+      "teamName": "DSnyder5",
+      "points": 1614.39,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1362480992765353984/rosters"
+    },
+    {
+      "leagueRecordId": "BBU8",
+      "sleeperLeagueId": "1362480638808064000",
+      "rosterId": 3,
+      "manager": "mkpconway",
+      "teamName": "mkpconway",
+      "points": 1611.89,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1362480638808064000/rosters"
+    },
+    {
+      "leagueRecordId": "BBU13",
+      "sleeperLeagueId": "1392580936901611520",
       "rosterId": 9,
-      "manager": "XWILL07",
-      "teamName": "XWILL07",
-      "points": 1469.85,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1339095371091017728/rosters"
+      "manager": "OprahsTeddyBear",
+      "teamName": "OprahsTeddyBear",
+      "points": 1611.87,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1392580936901611520/rosters"
     },
     {
       "leagueRecordId": "BBU13",
@@ -798,17 +719,80 @@
       "rosterId": 8,
       "manager": "halfmedal442",
       "teamName": "halfmedal442",
-      "points": 1467.96,
+      "points": 1611.29,
       "sourceUrl": "https://api.sleeper.app/v1/league/1392580936901611520/rosters"
     },
     {
       "leagueRecordId": "BBU2",
       "sleeperLeagueId": "1339095313704554496",
-      "rosterId": 6,
+      "rosterId": 10,
+      "manager": "OutlawReturns",
+      "teamName": "🔴",
+      "points": 1608.32,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1339095313704554496/rosters"
+    },
+    {
+      "leagueRecordId": "BBU1",
+      "sleeperLeagueId": "1339095209052508160",
+      "rosterId": 1,
+      "manager": "HopscotchDaisy",
+      "teamName": "HopscotchDaisy",
+      "points": 1606.70,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1339095209052508160/rosters"
+    },
+    {
+      "leagueRecordId": "BBU12",
+      "sleeperLeagueId": "1389361694546878464",
+      "rosterId": 10,
+      "manager": "hwright0490",
+      "teamName": "hwright0490",
+      "points": 1603.59,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1389361694546878464/rosters"
+    },
+    {
+      "leagueRecordId": "BBU11",
+      "sleeperLeagueId": "1383933081991278592",
+      "rosterId": 2,
+      "manager": "ZoZ0mBi3",
+      "teamName": "ZoZ0mBi3",
+      "points": 1602.14,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1383933081991278592/rosters"
+    },
+    {
+      "leagueRecordId": "BBU9",
+      "sleeperLeagueId": "1362480857310302208",
+      "rosterId": 1,
+      "manager": "DSnyder5",
+      "teamName": "DSnyder5",
+      "points": 1601.78,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1362480857310302208/rosters"
+    },
+    {
+      "leagueRecordId": "BBU13",
+      "sleeperLeagueId": "1392580936901611520",
+      "rosterId": 5,
       "manager": "swampraider",
       "teamName": "swampraider",
-      "points": 1463.24,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1339095313704554496/rosters"
+      "points": 1599.58,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1392580936901611520/rosters"
+    },
+    {
+      "leagueRecordId": "BBU13",
+      "sleeperLeagueId": "1392580936901611520",
+      "rosterId": 4,
+      "manager": "sumbrad",
+      "teamName": "sumbrad",
+      "points": 1597.44,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1392580936901611520/rosters"
+    },
+    {
+      "leagueRecordId": "BBU8",
+      "sleeperLeagueId": "1362480638808064000",
+      "rosterId": 2,
+      "manager": "VinsBroPaul",
+      "teamName": "VinsBroPaul",
+      "points": 1584.64,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1362480638808064000/rosters"
     },
     {
       "leagueRecordId": "BBU8",
@@ -816,7 +800,7 @@
       "rosterId": 5,
       "manager": "Randrew99",
       "teamName": "Randrew99",
-      "points": 1461.74,
+      "points": 1581.42,
       "sourceUrl": "https://api.sleeper.app/v1/league/1362480638808064000/rosters"
     },
     {
@@ -825,26 +809,17 @@
       "rosterId": 9,
       "manager": "DoubleTap7798",
       "teamName": "DoubleTap7798",
-      "points": 1453.95,
+      "points": 1579.68,
       "sourceUrl": "https://api.sleeper.app/v1/league/1383933081991278592/rosters"
     },
     {
-      "leagueRecordId": "BBU8",
-      "sleeperLeagueId": "1362480638808064000",
-      "rosterId": 4,
-      "manager": "cokeboy99",
-      "teamName": "cokeboy99",
-      "points": 1451.60,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1362480638808064000/rosters"
-    },
-    {
-      "leagueRecordId": "BBU15",
-      "sleeperLeagueId": "1400552006992556032",
-      "rosterId": 8,
-      "manager": "Dynasty4JG",
-      "teamName": "Dynasty4JG",
-      "points": 1450.57,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1400552006992556032/rosters"
+      "leagueRecordId": "BBU13",
+      "sleeperLeagueId": "1392580936901611520",
+      "rosterId": 7,
+      "manager": "vareska",
+      "teamName": "vareska",
+      "points": 1579.42,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1392580936901611520/rosters"
     },
     {
       "leagueRecordId": "BBU4",
@@ -852,8 +827,17 @@
       "rosterId": 4,
       "manager": "PeterJ555",
       "teamName": "Chasing Jets",
-      "points": 1449.52,
+      "points": 1577.86,
       "sourceUrl": "https://api.sleeper.app/v1/league/1339095416859287552/rosters"
+    },
+    {
+      "leagueRecordId": "BBU2",
+      "sleeperLeagueId": "1339095313704554496",
+      "rosterId": 6,
+      "manager": "swampraider",
+      "teamName": "swampraider",
+      "points": 1571.42,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1339095313704554496/rosters"
     },
     {
       "leagueRecordId": "BBU15",
@@ -861,8 +845,17 @@
       "rosterId": 2,
       "manager": "Cameron74",
       "teamName": "Cameron74",
-      "points": 1448.16,
+      "points": 1570.04,
       "sourceUrl": "https://api.sleeper.app/v1/league/1400552006992556032/rosters"
+    },
+    {
+      "leagueRecordId": "BBU3",
+      "sleeperLeagueId": "1339095371091017728",
+      "rosterId": 9,
+      "manager": "XWILL07",
+      "teamName": "XWILL07",
+      "points": 1564.88,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1339095371091017728/rosters"
     },
     {
       "leagueRecordId": "BBU7",
@@ -870,17 +863,26 @@
       "rosterId": 5,
       "manager": "BakDraft",
       "teamName": "BakDraft",
-      "points": 1447.68,
+      "points": 1563.61,
       "sourceUrl": "https://api.sleeper.app/v1/league/1362480515533242368/rosters"
     },
     {
-      "leagueRecordId": "BBU1",
-      "sleeperLeagueId": "1339095209052508160",
-      "rosterId": 9,
-      "manager": "VanillaWafer",
-      "teamName": "VanillaWafer",
-      "points": 1439.43,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1339095209052508160/rosters"
+      "leagueRecordId": "BBU15",
+      "sleeperLeagueId": "1400552006992556032",
+      "rosterId": 8,
+      "manager": "Dynasty4JG",
+      "teamName": "Dynasty4JG",
+      "points": 1558.51,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1400552006992556032/rosters"
+    },
+    {
+      "leagueRecordId": "BBU8",
+      "sleeperLeagueId": "1362480638808064000",
+      "rosterId": 4,
+      "manager": "cokeboy99",
+      "teamName": "cokeboy99",
+      "points": 1555.63,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1362480638808064000/rosters"
     },
     {
       "leagueRecordId": "BBU4",
@@ -888,44 +890,8 @@
       "rosterId": 2,
       "manager": "jakeejk",
       "teamName": "jakeejk",
-      "points": 1436.01,
+      "points": 1552.39,
       "sourceUrl": "https://api.sleeper.app/v1/league/1339095416859287552/rosters"
-    },
-    {
-      "leagueRecordId": "BBU6",
-      "sleeperLeagueId": "1362480393130868736",
-      "rosterId": 1,
-      "manager": "DSnyder5",
-      "teamName": "DSnyder5",
-      "points": 1432.75,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1362480393130868736/rosters"
-    },
-    {
-      "leagueRecordId": "BBU5",
-      "sleeperLeagueId": "1339095453291003904",
-      "rosterId": 3,
-      "manager": "russbuss83",
-      "teamName": "russbuss83",
-      "points": 1427.51,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1339095453291003904/rosters"
-    },
-    {
-      "leagueRecordId": "BBU12",
-      "sleeperLeagueId": "1389361694546878464",
-      "rosterId": 7,
-      "manager": "ChairmenFantasy",
-      "teamName": "ChairmenFantasy",
-      "points": 1427.23,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1389361694546878464/rosters"
-    },
-    {
-      "leagueRecordId": "BBU8",
-      "sleeperLeagueId": "1362480638808064000",
-      "rosterId": 2,
-      "manager": "VinsBroPaul",
-      "teamName": "VinsBroPaul",
-      "points": 1415.85,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1362480638808064000/rosters"
     },
     {
       "leagueRecordId": "BBU3",
@@ -933,17 +899,8 @@
       "rosterId": 1,
       "manager": "DSnyder5",
       "teamName": "DSnyder5",
-      "points": 1412.37,
+      "points": 1552.26,
       "sourceUrl": "https://api.sleeper.app/v1/league/1339095371091017728/rosters"
-    },
-    {
-      "leagueRecordId": "BBU12",
-      "sleeperLeagueId": "1389361694546878464",
-      "rosterId": 3,
-      "manager": "TryanboloneBB",
-      "teamName": "TryanboloneBB",
-      "points": 1410.39,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1389361694546878464/rosters"
     },
     {
       "leagueRecordId": "BBU11",
@@ -951,8 +908,35 @@
       "rosterId": 1,
       "manager": "abettertime",
       "teamName": "abettertime",
-      "points": 1410.04,
+      "points": 1544.07,
       "sourceUrl": "https://api.sleeper.app/v1/league/1383933081991278592/rosters"
+    },
+    {
+      "leagueRecordId": "BBU6",
+      "sleeperLeagueId": "1362480393130868736",
+      "rosterId": 1,
+      "manager": "DSnyder5",
+      "teamName": "DSnyder5",
+      "points": 1544.03,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1362480393130868736/rosters"
+    },
+    {
+      "leagueRecordId": "BBU12",
+      "sleeperLeagueId": "1389361694546878464",
+      "rosterId": 7,
+      "manager": "ChairmenFantasy",
+      "teamName": "ChairmenFantasy",
+      "points": 1538.42,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1389361694546878464/rosters"
+    },
+    {
+      "leagueRecordId": "BBU1",
+      "sleeperLeagueId": "1339095209052508160",
+      "rosterId": 9,
+      "manager": "VanillaWafer",
+      "teamName": "VanillaWafer",
+      "points": 1531.20,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1339095209052508160/rosters"
     },
     {
       "leagueRecordId": "BBU10",
@@ -960,35 +944,8 @@
       "rosterId": 5,
       "manager": "Doobee",
       "teamName": "Doobee",
-      "points": 1410.02,
+      "points": 1525.86,
       "sourceUrl": "https://api.sleeper.app/v1/league/1362480992765353984/rosters"
-    },
-    {
-      "leagueRecordId": "BBU3",
-      "sleeperLeagueId": "1339095371091017728",
-      "rosterId": 10,
-      "manager": "OmahaaaSet",
-      "teamName": "OmahaaaSet$10",
-      "points": 1409.85,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1339095371091017728/rosters"
-    },
-    {
-      "leagueRecordId": "BBU3",
-      "sleeperLeagueId": "1339095371091017728",
-      "rosterId": 5,
-      "manager": "Tacious00",
-      "teamName": "Tacious00",
-      "points": 1393.34,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1339095371091017728/rosters"
-    },
-    {
-      "leagueRecordId": "BBU14",
-      "sleeperLeagueId": "1395814066945036288",
-      "rosterId": 7,
-      "manager": "StolenSix",
-      "teamName": "StolenSix",
-      "points": 1388.77,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1395814066945036288/rosters"
     },
     {
       "leagueRecordId": "BBU9",
@@ -996,8 +953,44 @@
       "rosterId": 6,
       "manager": "GSH46",
       "teamName": "GSH46",
-      "points": 1384.03,
+      "points": 1524.77,
       "sourceUrl": "https://api.sleeper.app/v1/league/1362480857310302208/rosters"
+    },
+    {
+      "leagueRecordId": "BBU5",
+      "sleeperLeagueId": "1339095453291003904",
+      "rosterId": 3,
+      "manager": "russbuss83",
+      "teamName": "russbuss83",
+      "points": 1515.21,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1339095453291003904/rosters"
+    },
+    {
+      "leagueRecordId": "BBU3",
+      "sleeperLeagueId": "1339095371091017728",
+      "rosterId": 10,
+      "manager": "OmahaaaSet",
+      "teamName": "OmahaaaSet$10",
+      "points": 1505.93,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1339095371091017728/rosters"
+    },
+    {
+      "leagueRecordId": "BBU10",
+      "sleeperLeagueId": "1362480992765353984",
+      "rosterId": 7,
+      "manager": "8offHitword",
+      "teamName": "8offHitword",
+      "points": 1499.77,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1362480992765353984/rosters"
+    },
+    {
+      "leagueRecordId": "BBU12",
+      "sleeperLeagueId": "1389361694546878464",
+      "rosterId": 3,
+      "manager": "TryanboloneBB",
+      "teamName": "TryanboloneBB",
+      "points": 1497.17,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1389361694546878464/rosters"
     },
     {
       "leagueRecordId": "BBU3",
@@ -1005,7 +998,61 @@
       "rosterId": 6,
       "manager": "PickleRick702",
       "teamName": "PickleRick702",
-      "points": 1382.01,
+      "points": 1495.93,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1339095371091017728/rosters"
+    },
+    {
+      "leagueRecordId": "BBU15",
+      "sleeperLeagueId": "1400552006992556032",
+      "rosterId": 10,
+      "manager": "abettertime",
+      "teamName": "abettertime",
+      "points": 1495.55,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1400552006992556032/rosters"
+    },
+    {
+      "leagueRecordId": "BBU14",
+      "sleeperLeagueId": "1395814066945036288",
+      "rosterId": 7,
+      "manager": "StolenSix",
+      "teamName": "StolenSix",
+      "points": 1491.33,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1395814066945036288/rosters"
+    },
+    {
+      "leagueRecordId": "BBU10",
+      "sleeperLeagueId": "1362480992765353984",
+      "rosterId": 3,
+      "manager": "Isurus33",
+      "teamName": "Isurus33",
+      "points": 1487.40,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1362480992765353984/rosters"
+    },
+    {
+      "leagueRecordId": "BBU3",
+      "sleeperLeagueId": "1339095371091017728",
+      "rosterId": 7,
+      "manager": "Isurus33",
+      "teamName": "Fradulent ",
+      "points": 1485.49,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1339095371091017728/rosters"
+    },
+    {
+      "leagueRecordId": "BBU1",
+      "sleeperLeagueId": "1339095209052508160",
+      "rosterId": 10,
+      "manager": "ThrowwUpTheX",
+      "teamName": "ThrowwUpTheX",
+      "points": 1482.57,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1339095209052508160/rosters"
+    },
+    {
+      "leagueRecordId": "BBU3",
+      "sleeperLeagueId": "1339095371091017728",
+      "rosterId": 5,
+      "manager": "Tacious00",
+      "teamName": "Tacious00",
+      "points": 1475.40,
       "sourceUrl": "https://api.sleeper.app/v1/league/1339095371091017728/rosters"
     },
     {
@@ -1014,98 +1061,8 @@
       "rosterId": 8,
       "manager": "bryanb460",
       "teamName": "bryanb460",
-      "points": 1374.39,
+      "points": 1475.27,
       "sourceUrl": "https://api.sleeper.app/v1/league/1389361694546878464/rosters"
-    },
-    {
-      "leagueRecordId": "BBU1",
-      "sleeperLeagueId": "1339095209052508160",
-      "rosterId": 10,
-      "manager": "ThrowwUpTheX",
-      "teamName": "ThrowwUpTheX",
-      "points": 1372.79,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1339095209052508160/rosters"
-    },
-    {
-      "leagueRecordId": "BBU3",
-      "sleeperLeagueId": "1339095371091017728",
-      "rosterId": 7,
-      "manager": "Isurus33",
-      "teamName": "Fradulent ",
-      "points": 1372.13,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1339095371091017728/rosters"
-    },
-    {
-      "leagueRecordId": "BBU11",
-      "sleeperLeagueId": "1383933081991278592",
-      "rosterId": 3,
-      "manager": "8offHitword",
-      "teamName": "8offHitword",
-      "points": 1370.81,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1383933081991278592/rosters"
-    },
-    {
-      "leagueRecordId": "BBU7",
-      "sleeperLeagueId": "1362480515533242368",
-      "rosterId": 3,
-      "manager": "Tacious00",
-      "teamName": "Tacious00",
-      "points": 1367.39,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1362480515533242368/rosters"
-    },
-    {
-      "leagueRecordId": "BBU9",
-      "sleeperLeagueId": "1362480857310302208",
-      "rosterId": 5,
-      "manager": "TryanboloneBB",
-      "teamName": "TryanboloneBB",
-      "points": 1366.44,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1362480857310302208/rosters"
-    },
-    {
-      "leagueRecordId": "BBU15",
-      "sleeperLeagueId": "1400552006992556032",
-      "rosterId": 10,
-      "manager": "abettertime",
-      "teamName": "abettertime",
-      "points": 1365.76,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1400552006992556032/rosters"
-    },
-    {
-      "leagueRecordId": "BBU10",
-      "sleeperLeagueId": "1362480992765353984",
-      "rosterId": 7,
-      "manager": "8offHitword",
-      "teamName": "8offHitword",
-      "points": 1365.54,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1362480992765353984/rosters"
-    },
-    {
-      "leagueRecordId": "BBU14",
-      "sleeperLeagueId": "1395814066945036288",
-      "rosterId": 10,
-      "manager": "MoGetEm",
-      "teamName": "MoGetEm",
-      "points": 1365.38,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1395814066945036288/rosters"
-    },
-    {
-      "leagueRecordId": "BBU5",
-      "sleeperLeagueId": "1339095453291003904",
-      "rosterId": 10,
-      "manager": "DKLounge420",
-      "teamName": "DKLounge420",
-      "points": 1362.57,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1339095453291003904/rosters"
-    },
-    {
-      "leagueRecordId": "BBU11",
-      "sleeperLeagueId": "1383933081991278592",
-      "rosterId": 6,
-      "manager": "hoosierdaddy85",
-      "teamName": "hoosierdaddy85",
-      "points": 1359.57,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1383933081991278592/rosters"
     },
     {
       "leagueRecordId": "BBU10",
@@ -1113,34 +1070,7 @@
       "rosterId": 9,
       "manager": "JoeNasty",
       "teamName": "JoeNasty",
-      "points": 1350.76,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1362480992765353984/rosters"
-    },
-    {
-      "leagueRecordId": "BBU5",
-      "sleeperLeagueId": "1339095453291003904",
-      "rosterId": 2,
-      "manager": "DSnyder5",
-      "teamName": "DSnyder5",
-      "points": 1347.54,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1339095453291003904/rosters"
-    },
-    {
-      "leagueRecordId": "BBU7",
-      "sleeperLeagueId": "1362480515533242368",
-      "rosterId": 4,
-      "manager": "glosque",
-      "teamName": "glosque",
-      "points": 1344.69,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1362480515533242368/rosters"
-    },
-    {
-      "leagueRecordId": "BBU10",
-      "sleeperLeagueId": "1362480992765353984",
-      "rosterId": 3,
-      "manager": "Isurus33",
-      "teamName": "Isurus33",
-      "points": 1343.31,
+      "points": 1473.49,
       "sourceUrl": "https://api.sleeper.app/v1/league/1362480992765353984/rosters"
     },
     {
@@ -1149,8 +1079,71 @@
       "rosterId": 10,
       "manager": "OmahaaaSet",
       "teamName": "OmahaaaSet$10",
-      "points": 1343.05,
+      "points": 1472.71,
       "sourceUrl": "https://api.sleeper.app/v1/league/1362480393130868736/rosters"
+    },
+    {
+      "leagueRecordId": "BBU5",
+      "sleeperLeagueId": "1339095453291003904",
+      "rosterId": 10,
+      "manager": "DKLounge420",
+      "teamName": "DKLounge420",
+      "points": 1471.10,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1339095453291003904/rosters"
+    },
+    {
+      "leagueRecordId": "BBU7",
+      "sleeperLeagueId": "1362480515533242368",
+      "rosterId": 4,
+      "manager": "glosque",
+      "teamName": "glosque",
+      "points": 1468.68,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1362480515533242368/rosters"
+    },
+    {
+      "leagueRecordId": "BBU7",
+      "sleeperLeagueId": "1362480515533242368",
+      "rosterId": 3,
+      "manager": "Tacious00",
+      "teamName": "Tacious00",
+      "points": 1461.74,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1362480515533242368/rosters"
+    },
+    {
+      "leagueRecordId": "BBU14",
+      "sleeperLeagueId": "1395814066945036288",
+      "rosterId": 10,
+      "manager": "MoGetEm",
+      "teamName": "MoGetEm",
+      "points": 1457.18,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1395814066945036288/rosters"
+    },
+    {
+      "leagueRecordId": "BBU11",
+      "sleeperLeagueId": "1383933081991278592",
+      "rosterId": 6,
+      "manager": "hoosierdaddy85",
+      "teamName": "hoosierdaddy85",
+      "points": 1451.07,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1383933081991278592/rosters"
+    },
+    {
+      "leagueRecordId": "BBU11",
+      "sleeperLeagueId": "1383933081991278592",
+      "rosterId": 3,
+      "manager": "8offHitword",
+      "teamName": "8offHitword",
+      "points": 1446.76,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1383933081991278592/rosters"
+    },
+    {
+      "leagueRecordId": "BBU9",
+      "sleeperLeagueId": "1362480857310302208",
+      "rosterId": 5,
+      "manager": "TryanboloneBB",
+      "teamName": "TryanboloneBB",
+      "points": 1437.39,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1362480857310302208/rosters"
     },
     {
       "leagueRecordId": "BBU13",
@@ -1158,17 +1151,17 @@
       "rosterId": 6,
       "manager": "Kenxzl",
       "teamName": "Kenxzl",
-      "points": 1333.82,
+      "points": 1435.36,
       "sourceUrl": "https://api.sleeper.app/v1/league/1392580936901611520/rosters"
     },
     {
-      "leagueRecordId": "BBU12",
-      "sleeperLeagueId": "1389361694546878464",
-      "rosterId": 9,
-      "manager": "Kenxzl",
-      "teamName": "Kenxzl",
-      "points": 1326.49,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1389361694546878464/rosters"
+      "leagueRecordId": "BBU5",
+      "sleeperLeagueId": "1339095453291003904",
+      "rosterId": 2,
+      "manager": "DSnyder5",
+      "teamName": "DSnyder5",
+      "points": 1430.23,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1339095453291003904/rosters"
     },
     {
       "leagueRecordId": "BBU1",
@@ -1176,8 +1169,35 @@
       "rosterId": 5,
       "manager": "gunnar21",
       "teamName": "gunnar21",
-      "points": 1320.69,
+      "points": 1418.54,
       "sourceUrl": "https://api.sleeper.app/v1/league/1339095209052508160/rosters"
+    },
+    {
+      "leagueRecordId": "BBU5",
+      "sleeperLeagueId": "1339095453291003904",
+      "rosterId": 7,
+      "manager": "JimmyWojo",
+      "teamName": "JimmyWojo",
+      "points": 1417.84,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1339095453291003904/rosters"
+    },
+    {
+      "leagueRecordId": "BBU12",
+      "sleeperLeagueId": "1389361694546878464",
+      "rosterId": 9,
+      "manager": "Kenxzl",
+      "teamName": "Kenxzl",
+      "points": 1417.73,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1389361694546878464/rosters"
+    },
+    {
+      "leagueRecordId": "BBU2",
+      "sleeperLeagueId": "1339095313704554496",
+      "rosterId": 4,
+      "manager": "Cameron74",
+      "teamName": "Cameron74",
+      "points": 1415.73,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1339095313704554496/rosters"
     },
     {
       "leagueRecordId": "BBU8",
@@ -1185,17 +1205,8 @@
       "rosterId": 9,
       "manager": "TryanboloneBB",
       "teamName": "TryanboloneBB",
-      "points": 1316.11,
+      "points": 1413.62,
       "sourceUrl": "https://api.sleeper.app/v1/league/1362480638808064000/rosters"
-    },
-    {
-      "leagueRecordId": "BBU10",
-      "sleeperLeagueId": "1362480992765353984",
-      "rosterId": 6,
-      "manager": "TeaBaggg",
-      "teamName": "TeaBaggg",
-      "points": 1313.81,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1362480992765353984/rosters"
     },
     {
       "leagueRecordId": "BBU4",
@@ -1203,8 +1214,17 @@
       "rosterId": 9,
       "manager": "Tacious00",
       "teamName": "Tacious00",
-      "points": 1311.50,
+      "points": 1408.14,
       "sourceUrl": "https://api.sleeper.app/v1/league/1339095416859287552/rosters"
+    },
+    {
+      "leagueRecordId": "BBU10",
+      "sleeperLeagueId": "1362480992765353984",
+      "rosterId": 6,
+      "manager": "TeaBaggg",
+      "teamName": "TeaBaggg",
+      "points": 1405.95,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1362480992765353984/rosters"
     },
     {
       "leagueRecordId": "BBU2",
@@ -1212,8 +1232,17 @@
       "rosterId": 9,
       "manager": "PasqTheGoat",
       "teamName": "PasqTheGoat",
-      "points": 1301.24,
+      "points": 1378.40,
       "sourceUrl": "https://api.sleeper.app/v1/league/1339095313704554496/rosters"
+    },
+    {
+      "leagueRecordId": "BBU4",
+      "sleeperLeagueId": "1339095416859287552",
+      "rosterId": 1,
+      "manager": "DSnyder5",
+      "teamName": "DSnyder5",
+      "points": 1377.93,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1339095416859287552/rosters"
     },
     {
       "leagueRecordId": "BBU14",
@@ -1221,7 +1250,7 @@
       "rosterId": 6,
       "manager": "Lurk6",
       "teamName": "Lurk6",
-      "points": 1292.50,
+      "points": 1367.85,
       "sourceUrl": "https://api.sleeper.app/v1/league/1395814066945036288/rosters"
     },
     {
@@ -1230,43 +1259,7 @@
       "rosterId": 4,
       "manager": "ghopzy",
       "teamName": "ghopzy",
-      "points": 1283.81,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1362480393130868736/rosters"
-    },
-    {
-      "leagueRecordId": "BBU5",
-      "sleeperLeagueId": "1339095453291003904",
-      "rosterId": 7,
-      "manager": "JimmyWojo",
-      "teamName": "JimmyWojo",
-      "points": 1283.40,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1339095453291003904/rosters"
-    },
-    {
-      "leagueRecordId": "BBU2",
-      "sleeperLeagueId": "1339095313704554496",
-      "rosterId": 4,
-      "manager": "Cameron74",
-      "teamName": "Cameron74",
-      "points": 1276.65,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1339095313704554496/rosters"
-    },
-    {
-      "leagueRecordId": "BBU4",
-      "sleeperLeagueId": "1339095416859287552",
-      "rosterId": 1,
-      "manager": "DSnyder5",
-      "teamName": "DSnyder5",
-      "points": 1264.29,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1339095416859287552/rosters"
-    },
-    {
-      "leagueRecordId": "BBU6",
-      "sleeperLeagueId": "1362480393130868736",
-      "rosterId": 7,
-      "manager": "StrangeAuto12",
-      "teamName": "StrangeAuto12",
-      "points": 1235.29,
+      "points": 1367.51,
       "sourceUrl": "https://api.sleeper.app/v1/league/1362480393130868736/rosters"
     },
     {
@@ -1275,17 +1268,8 @@
       "rosterId": 1,
       "manager": "DSnyder5",
       "teamName": "DSnyder5",
-      "points": 1233.83,
+      "points": 1364.97,
       "sourceUrl": "https://api.sleeper.app/v1/league/1339095313704554496/rosters"
-    },
-    {
-      "leagueRecordId": "BBU1",
-      "sleeperLeagueId": "1339095209052508160",
-      "rosterId": 2,
-      "manager": "2GunzTanner",
-      "teamName": "2GunzTanner",
-      "points": 1221.47,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1339095209052508160/rosters"
     },
     {
       "leagueRecordId": "BBU14",
@@ -1293,8 +1277,26 @@
       "rosterId": 5,
       "manager": "PostKobe",
       "teamName": "PostKobe",
-      "points": 1207.11,
+      "points": 1347.80,
       "sourceUrl": "https://api.sleeper.app/v1/league/1395814066945036288/rosters"
+    },
+    {
+      "leagueRecordId": "BBU6",
+      "sleeperLeagueId": "1362480393130868736",
+      "rosterId": 7,
+      "manager": "StrangeAuto12",
+      "teamName": "StrangeAuto12",
+      "points": 1344.07,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1362480393130868736/rosters"
+    },
+    {
+      "leagueRecordId": "BBU1",
+      "sleeperLeagueId": "1339095209052508160",
+      "rosterId": 2,
+      "manager": "2GunzTanner",
+      "teamName": "2GunzTanner",
+      "points": 1339.73,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1339095209052508160/rosters"
     },
     {
       "leagueRecordId": "BBU2",
@@ -1302,17 +1304,8 @@
       "rosterId": 5,
       "manager": "RevDennis",
       "teamName": "RevDennis",
-      "points": 1200.86,
+      "points": 1317.60,
       "sourceUrl": "https://api.sleeper.app/v1/league/1339095313704554496/rosters"
-    },
-    {
-      "leagueRecordId": "BBU7",
-      "sleeperLeagueId": "1362480515533242368",
-      "rosterId": 1,
-      "manager": "DSnyder5",
-      "teamName": "MethEnjoyer14",
-      "points": 1176.97,
-      "sourceUrl": "https://api.sleeper.app/v1/league/1362480515533242368/rosters"
     },
     {
       "leagueRecordId": "BBU9",
@@ -1320,7 +1313,7 @@
       "rosterId": 7,
       "manager": "Quietstorm22",
       "teamName": "Quietstorm22",
-      "points": 1171.24,
+      "points": 1293.78,
       "sourceUrl": "https://api.sleeper.app/v1/league/1362480857310302208/rosters"
     },
     {
@@ -1329,8 +1322,17 @@
       "rosterId": 2,
       "manager": "abettertime",
       "teamName": "abettertime",
-      "points": 1170.59,
+      "points": 1254.74,
       "sourceUrl": "https://api.sleeper.app/v1/league/1392580936901611520/rosters"
+    },
+    {
+      "leagueRecordId": "BBU7",
+      "sleeperLeagueId": "1362480515533242368",
+      "rosterId": 1,
+      "manager": "DSnyder5",
+      "teamName": "MethEnjoyer14",
+      "points": 1252.47,
+      "sourceUrl": "https://api.sleeper.app/v1/league/1362480515533242368/rosters"
     },
     {
       "leagueRecordId": "BBU15",
@@ -1338,7 +1340,7 @@
       "rosterId": 9,
       "manager": "FCWashington",
       "teamName": "FCWashington",
-      "points": 1127.56,
+      "points": 1223.17,
       "sourceUrl": "https://api.sleeper.app/v1/league/1400552006992556032/rosters"
     },
     {
@@ -1347,14 +1349,12 @@
       "rosterId": 2,
       "manager": "hankburnem",
       "teamName": "Slot 7",
-      "points": 1123.82,
+      "points": 1206.78,
       "sourceUrl": "https://api.sleeper.app/v1/league/1362480515533242368/rosters"
     }
   ],
-  "verifiedAt": "2026-12-10T04:21:11.7325893Z",
   "overallPrize": 415,
-  "throughWeek": 13,
-  "leagueCount": 15,
+  "verifiedAt": "2026-12-16T09:14:55.1795419Z",
   "teamCount": 150,
-  "season": "2026"
+  "throughWeek": 14
 }
