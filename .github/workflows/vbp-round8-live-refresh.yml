@@ -1,17 +1,11 @@
 name: VBP Round of 8 live refresh
 on:
-  schedule:
-    # Daily at 9:17 a.m. Central; keep final-score checks after the weekend.
-    - cron: '17 15 * 12 *'
-    # Dec 16 scheduler probe; this cron can never publish.
-    - cron: '13 18 16 12 *'
-    # Start the five-minute cadence at Sunday's noon Central kickoff.
-    - cron: '2-57/5 18-23 * 12 0'
-    - cron: '2-57/5 0-5 * 12 1'
-    # Monday night and immediately after, in UTC.
-    - cron: '2-57/5 1-5 * 12 2'
   workflow_dispatch:
     inputs:
+      segment:
+        type: choice
+        options: [once, sunday_early, sunday_mid, sunday_late, monday_night]
+        default: once
       dry_run:
         type: boolean
         default: true
@@ -24,7 +18,7 @@ concurrency:
 jobs:
   round8:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 330
     steps:
       - name: Check the Week 15 refresh window
         id: window
@@ -54,5 +48,37 @@ jobs:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           VBP_ROUND16_STATE: ${{ runner.temp }}/vbp-original-round16/vbp-week14-discord-state.json
           VBP_QF_REFRESH_ONLY: 'true'
-          VBP_QF_PUBLISH: ${{ (github.event_name == 'schedule' && github.event.schedule != '13 18 16 12 *') || (github.event_name == 'workflow_dispatch' && !inputs.dry_run) }}
-        run: python3 -B scripts/refresh-discord-round8-week15.py
+          VBP_QF_PUBLISH: ${{ !inputs.dry_run }}
+          QF_SEGMENT: ${{ inputs.segment }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$QF_SEGMENT" in
+            once) exec python3 -B scripts/refresh-discord-round8-week15.py ;;
+            sunday_early) from='2026-12-20 18:02'; to='2026-12-20 22:02' ;;
+            sunday_mid) from='2026-12-20 22:02'; to='2026-12-21 02:02' ;;
+            sunday_late) from='2026-12-21 02:02'; to='2026-12-21 06:02' ;;
+            monday_night) from='2026-12-22 01:02'; to='2026-12-22 06:02' ;;
+            *) echo 'Invalid segment'; exit 2 ;;
+          esac
+          start=$(date -ud "$from UTC" +%s)
+          end=$(date -ud "$to UTC" +%s)
+          now=$(date -u +%s)
+          if (( now < start - 900 || now >= end )); then
+            echo 'Outside the selected backup segment; no writes'; exit 1
+          fi
+          target=$start
+          if (( now > start )); then target=$((start + (now - start + 299) / 300 * 300)); fi
+          failed=0
+          while (( target < end )); do
+            now=$(date -u +%s)
+            if (( target > now )); then sleep "$((target - now))"; fi
+            now=$(date -u +%s)
+            if (( now >= end )); then break; fi
+            echo "Quarterfinal fallback cycle $(date -u +'%FT%TZ')"
+            timeout 240 python3 -B scripts/refresh-discord-round8-week15.py || failed=1
+            target=$((target + 300))
+            now=$(date -u +%s)
+            while (( target < now )); do target=$((target + 300)); done
+          done
+          exit "$failed"
