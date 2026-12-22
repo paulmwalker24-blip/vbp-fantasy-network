@@ -30,19 +30,15 @@ def existing():
     return {x['id']:x for x in out if x['parent_id']==v.forum}
 
 def run():
+    nfl=v.sleeper('state/nfl')
+    assert nfl['season']=='2026' and nfl['season_type']=='regular' and int(nfl['week'])==16,'Week 15 not confirmed ended'
     prior=v.inputs()
     leagues=sorted({x[3][1] for _,_,_,ts in prior for x in ts})
     with cf.ThreadPoolExecutor(8) as pool:
         players=pool.submit(v.sleeper,'players/nfl')
-        projections=pool.submit(v.call,'https://api.sleeper.app/projections/nfl/2026/15?season_type=regular')
         sources=dict(zip(leagues,pool.map(season,leagues)))
-        players=players.result(); rows=projections.result()
-    assert len(players)>1000 and len(rows)>100
-    proj={}
-    for p in rows:
-        if p.get('week')!=15 or p.get('season')!='2026' or p.get('category')!='proj' or not p.get('stats'):continue
-        pid=str(p['player_id'])
-        if pid not in proj or p.get('updated_at',0)>proj[pid].get('updated_at',0):proj[pid]=p
+        players=players.result()
+    assert len(players)>1000
     def player(pid):
         p=players.get(pid,{})
         return v.clean(p.get('full_name') or (pid+' D/ST' if p.get('position')=='DEF' else pid))[:44]
@@ -68,37 +64,30 @@ def run():
         slots=[s for s in meta['roster_positions'] if s not in ('BN','IR','TAXI')]
         starters=[str(x or '0') for x in m['starters']]
         assert len(slots)==len(starters) and slots
-        cfg=meta['scoring_settings']
-        total=0; missing=0
-        body=[f'## #{pos} {name}',divseed,f'[View team in Sleeper]({url})','', '**WEEK 15 STARTERS · PROJECTED**']
-        for slot,pid in zip(slots,starters):
-            if pid=='0':
-                body.append(f'{slot} | Empty slot');continue
-            data=proj.get(pid)
-            if data:
-                stats=data['stats']
-                est=sum(float(weight)*float(stats.get(k,0) or 0) for k,weight in cfg.items() if isinstance(weight,(int,float)))
-                total+=est; out=f'{est:.2f}'
-            else:
-                missing+=1;out='no projection'
-            body.append(f'{slot} | {player(pid)} · {out}')
+        actual=m['starters_points']
+        assert len(actual)==len(starters) and all(x is not None for x in actual)
+        body=[f'## #{pos} {name}',divseed,f'[View team in Sleeper]({url})','', '**WEEK 15 STARTERS · FINAL POINTS**']
+        for slot,pid,p in zip(slots,starters,actual):
+            body.append(f'{slot} | '+('Empty slot' if pid=='0' else player(pid))+f' · {Decimal(str(p)):.2f}')
         ir=[str(x) for x in (r.get('reserve') or [])]
         taxi=[str(x) for x in (r.get('taxi') or [])]
         bench=[str(x) for x in (r.get('players') or []) if str(x) not in set(starters+ir+taxi)]
-        for label,items in [('BENCH',bench),('IR',ir),('TAXI',taxi)]:
+        for label,items in [('BENCH (current)',bench),('IR (current)',ir),('TAXI (current)',taxi)]:
             if items:body.extend(['',f'**{label}**',', '.join(player(x) for x in items)])
         body.extend(['',f'-# Sleeper snapshot: {stamp}',f'-# {marker} · roster {pos}'])
-        return (score,points(m),total,missing,'\n'.join(body))
+        return (score,points(m),'\n'.join(body))
     plans=[]
+    confirmed={1:Decimal('92.60'),9:Decimal('141.75'),4:Decimal('140.48'),12:Decimal('107.40'),6:Decimal('96.23'),14:Decimal('109.93'),7:Decimal('130.93'),15:Decimal('126.39')}
     for i,(a,b) in enumerate(QF,1):
         marker=f'2026 Round 3 · QF{i}'
         title=f'R3 · #{a} {names[a]} vs #{b} {names[b]}'
         ra,rb=roster(a,marker),roster(b,marker)
+        assert ra[1]==confirmed[a] and rb[1]==confirmed[b], 'Sleeper result changed since independent verification'
+        assert ra[1]!=rb[1]
+        winner=a if ra[1]>rb[1] else b
         def scoreline(seed,rr):
-            old,current,total,missing,_=rr
-            tail=f' ({missing} unavailable)' if missing else ''
-            return f'**#{seed} {names[seed]}** · {current:.2f} scored · {total:.2f} proj.{tail}\nWeek 14: {old:.2f}'
-        intro='\n\n'.join(['## ROUND OF 8 · WEEK 15',scoreline(a,ra),scoreline(b,rb),'Projections are estimates based on available Sleeper/RotoWire player projections scored with each division’s settings.',f'-# Fixed bracket · Sleeper snapshot: {stamp}\n-# {marker}'])
+            return f'**#{seed} {names[seed]} — {rr[1]:.2f}** · '+('ADVANCES' if seed==winner else 'ELIMINATED')
+        intro='\n\n'.join(['## ROUND OF 8 · WEEK 15 · FINAL',scoreline(a,ra),scoreline(b,rb),f'**Winner: #{winner} {names[winner]}** · Margin {abs(ra[1]-rb[1]):.2f} points',f'-# Fixed bracket · Sleeper snapshot: {stamp}\n-# {marker}'])
         payloads=[intro,ra[-1],rb[-1]]
         assert all(len(s.encode('utf-16-le'))//2<=2000 for s in payloads)
         found=[x for x in threads.values() if x['name']==title or ('round of 8' in x['name'].lower() or x['name'].startswith('R3')) and all(names[p].lower() in x['name'].lower() for p in (a,b))]
@@ -123,7 +112,7 @@ def run():
             if refresh:
                 assert set(known)=={0,1,2},'Missing an existing quarterfinal message; no scheduled writes'
         plans.append((i,title,found[0] if found else None,payloads,known))
-        print('PREFLIGHT',title,f'{ra[2]:.2f} vs {rb[2]:.2f}', 'missing projection counts',ra[3],rb[3],flush=True)
+        print('FINAL PREFLIGHT',title,f'{ra[1]:.2f} vs {rb[1]:.2f}',f'WINNER #{winner} {names[winner]}',flush=True)
     if os.environ.get('VBP_QF_PUBLISH')!='true':
         print('DRY RUN VERIFIED · four matchups · no Discord changes')
         return
@@ -154,7 +143,7 @@ def run():
         th=v.d('/channels/'+tid)
         assert th['parent_id']==v.forum and th['guild_id']==v.guild
         print(f'VERIFIED QF{i} https://discord.com/channels/{v.guild}/{tid} {title}',flush=True)
-    print('DONE: four Round of 8 threads and 12 messages verified',flush=True)
+    print('DONE: four final Round of 8 threads and 12 messages verified',flush=True)
 
 if __name__=='__main__':
     try:run()
