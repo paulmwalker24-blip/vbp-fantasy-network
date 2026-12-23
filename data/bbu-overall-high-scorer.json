@@ -1,4 +1,7 @@
 {
+  "teamCount": 150,
+  "overallPrize": 415,
+  "season": "2026",
   "entries": [
     {
       "leagueRecordId": "BBU15",
@@ -653,7 +656,7 @@
       "sleeperLeagueId": "1389361694546878464",
       "rosterId": 2,
       "manager": "jokers6699",
-      "teamName": "10-JWBB-66",
+      "teamName": "OUT!10-JWBB-66",
       "points": 1737.30,
       "sourceUrl": "https://api.sleeper.app/v1/league/1389361694546878464/rosters"
     },
@@ -1351,10 +1354,7 @@
       "sourceUrl": "https://api.sleeper.app/v1/league/1400552006992556032/rosters"
     }
   ],
-  "teamCount": 150,
-  "overallPrize": 415,
-  "season": "2026",
-  "leagueCount": 15,
+  "verifiedAt": "2026-12-23T19:40:31.2582745Z",
   "throughWeek": 15,
-  "verifiedAt": "2026-12-23T00:32:51.0575167Z"
+  "leagueCount": 15
 }
