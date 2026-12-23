@@ -1,0 +1,50 @@
+name: VBP Week 16 semifinal refresh
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/vbp-semifinals-week16.yml']
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        type: boolean
+        default: true
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: vbp-week16-semifinal-discord
+  cancel-in-progress: false
+jobs:
+  semifinals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check the Week 16 refresh window
+        id: window
+        shell: bash
+        run: |
+          now=$(date -u +%s)
+          start=$(date -u -d '2026-12-23 18:00:00 UTC' +%s)
+          end=$(date -u -d '2026-12-30 00:00:00 UTC' +%s)
+          if (( now >= start && now < end )); then
+            echo 'active=true' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.window.outputs.active == 'true'
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        if: steps.window.outputs.active == 'true'
+        with:
+          name: vbp-week14-discord-state
+          run-id: '48114943840'
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/vbp-original-round16
+      - name: Refresh only the two pinned semifinals
+        if: steps.window.outputs.active == 'true'
+        env:
+          DISCORD_WEBHOOK_REDRAFT_BRACKET_PLAYOFFS: ${{ secrets.DISCORD_WEBHOOK_REDRAFT_BRACKET_PLAYOFFS }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          VBP_ROUND16_STATE: ${{ runner.temp }}/vbp-original-round16/vbp-week14-discord-state.json
+          VBP_SF_PUBLISH: 'false'
+        run: python3 -B scripts/refresh-discord-semifinals-week16.py
