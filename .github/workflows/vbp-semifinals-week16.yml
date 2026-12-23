@@ -3,6 +3,16 @@ on:
   push:
     branches: [main]
     paths: ['.github/workflows/vbp-semifinals-week16.yml']
+  schedule:
+    # Week 16, official NFL finalized Dec. 14 schedule. All times UTC.
+    - cron: '17 15 24-29 12 *'
+    - cron: '17-57/5 1 25,29 12 *'
+    - cron: '2-57/5 2-5 25,29 12 *'
+    - cron: '2-57/5 0-5 26 12 *'
+    - cron: '2-57/5 18-23 25,27 12 *'
+    - cron: '32-57/5 21 26 12 *'
+    - cron: '2-57/5 22-23 26 12 *'
+    - cron: '2-57/5 0-5 27,28 12 *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -46,5 +56,5 @@ jobs:
           DISCORD_WEBHOOK_REDRAFT_BRACKET_PLAYOFFS: ${{ secrets.DISCORD_WEBHOOK_REDRAFT_BRACKET_PLAYOFFS }}
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           VBP_ROUND16_STATE: ${{ runner.temp }}/vbp-original-round16/vbp-week14-discord-state.json
-          VBP_SF_PUBLISH: 'false'
+          VBP_SF_PUBLISH: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run) || (github.event_name == 'push' && github.event.head_commit.message == 'Activate Week 16 semifinal refresh and run initial update') }}
         run: python3 -B scripts/refresh-discord-semifinals-week16.py
