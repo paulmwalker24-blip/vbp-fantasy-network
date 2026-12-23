@@ -4,164 +4,175 @@
   "webhookId": "1540365476234919956",
   "groupId": "BBU-2026",
   "season": "2026",
-  "completedWeek": 14,
-  "signature": "audited-15-room-week-14",
+  "completedWeek": 15,
+  "signature": "audited-15-room-week-15",
   "messageId": "1540370236933410817",
   "weeklyHighScores": [
     {
       "winners": [
         {
-          "leagueRecordId": "BBU14",
           "teamName": "BammBamKam",
+          "leagueRecordId": "BBU14",
           "rosterId": 3
         }
       ],
-      "week": 1,
-      "score": 211.11
+      "score": 211.11,
+      "week": 1
     },
     {
       "winners": [
         {
-          "leagueRecordId": "BBU1",
           "teamName": "HopscotchDaisy",
+          "leagueRecordId": "BBU1",
           "rosterId": 1
         }
       ],
-      "week": 2,
-      "score": 170.08
+      "score": 170.08,
+      "week": 2
     },
     {
       "winners": [
         {
-          "leagueRecordId": "BBU1",
           "teamName": "jessegambo",
+          "leagueRecordId": "BBU1",
           "rosterId": 8
         }
       ],
-      "week": 3,
-      "score": 176.06
+      "score": 176.06,
+      "week": 3
     },
     {
       "winners": [
         {
-          "leagueRecordId": "BBU13",
           "teamName": "sumbrad",
+          "leagueRecordId": "BBU13",
           "rosterId": 4
         }
       ],
-      "week": 4,
-      "score": 193.17
+      "score": 193.17,
+      "week": 4
     },
     {
       "winners": [
         {
-          "leagueRecordId": "BBU15",
           "teamName": "hwright0490",
+          "leagueRecordId": "BBU15",
           "rosterId": 6
         }
       ],
-      "week": 5,
-      "score": 175.68
+      "score": 175.68,
+      "week": 5
     },
     {
       "winners": [
         {
-          "leagueRecordId": "BBU14",
           "teamName": "BammBamKam",
+          "leagueRecordId": "BBU14",
           "rosterId": 3
         }
       ],
-      "week": 6,
-      "score": 150.74
+      "score": 150.74,
+      "week": 6
     },
     {
       "winners": [
         {
-          "leagueRecordId": "BBU2",
           "teamName": "jakeejk",
+          "leagueRecordId": "BBU2",
           "rosterId": 2
         }
       ],
-      "week": 7,
-      "score": 173.42
+      "score": 173.42,
+      "week": 7
     },
     {
       "winners": [
         {
-          "leagueRecordId": "BBU7",
           "teamName": "TryanboloneBB",
+          "leagueRecordId": "BBU7",
           "rosterId": 6
         }
       ],
-      "week": 8,
-      "score": 181.48
+      "score": 181.48,
+      "week": 8
     },
     {
       "winners": [
         {
-          "leagueRecordId": "BBU1",
           "teamName": "kj0116",
+          "leagueRecordId": "BBU1",
           "rosterId": 4
         }
       ],
-      "week": 9,
-      "score": 162.65
+      "score": 162.65,
+      "week": 9
     },
     {
       "winners": [
         {
-          "leagueRecordId": "BBU12",
           "teamName": "heeshang",
+          "leagueRecordId": "BBU12",
           "rosterId": 1
         }
       ],
-      "week": 10,
-      "score": 207.22
+      "score": 207.22,
+      "week": 10
     },
     {
       "winners": [
         {
-          "leagueRecordId": "BBU6",
           "teamName": "HopscotchDaisy",
+          "leagueRecordId": "BBU6",
           "rosterId": 2
         }
       ],
-      "week": 11,
-      "score": 148.11
+      "score": 148.11,
+      "week": 11
     },
     {
       "winners": [
         {
-          "leagueRecordId": "BBU15",
           "teamName": "Kribi",
+          "leagueRecordId": "BBU15",
           "rosterId": 3
         }
       ],
-      "week": 12,
-      "score": 196.84
+      "score": 196.84,
+      "week": 12
     },
     {
       "winners": [
         {
-          "leagueRecordId": "BBU7",
           "teamName": "BakDraft",
+          "leagueRecordId": "BBU7",
           "rosterId": 5
         }
       ],
-      "week": 13,
-      "score": 152.81
+      "score": 152.81,
+      "week": 13
     },
     {
       "winners": [
         {
-          "leagueRecordId": "BBU15",
           "teamName": "TryanboloneBB",
+          "leagueRecordId": "BBU15",
           "rosterId": 4
         }
       ],
-      "week": 14,
-      "score": 182.98
+      "score": 182.98,
+      "week": 14
+    },
+    {
+      "winners": [
+        {
+          "teamName": "Kribi",
+          "leagueRecordId": "BBU15",
+          "rosterId": 3
+        }
+      ],
+      "score": 178.49,
+      "week": 15
     }
   ],
-  "updatedAt": "2026-12-16T21:51:29.4876591+00:00"
+  "updatedAt": "2026-12-23T00:31:28.8562128+00:00"
 }
