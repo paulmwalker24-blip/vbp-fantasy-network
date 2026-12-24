@@ -81,9 +81,9 @@ jobs:
           import os,time,subprocess,sys,datetime as dt
           mode=os.environ['MODE']
           env=dict(os.environ,VBP_SF_PUBLISH=str(mode!='dry').lower())
-          def refresh():
+          def refresh(timeout=180):
               print('BACKUP REFRESH',dt.datetime.now(dt.timezone.utc).isoformat(),flush=True)
-              return subprocess.run(['python3','-B','scripts/refresh-discord-semifinals-week16.py'],env=env,timeout=180).returncode
+              return subprocess.run(['python3','-B','scripts/refresh-discord-semifinals-week16.py'],env=env,timeout=timeout).returncode
           if mode in ('dry','once'):
               sys.exit(refresh())
           assert mode=='loop'
@@ -94,9 +94,10 @@ jobs:
           failures=0
           while slot<end:
               time.sleep(max(0,slot-time.time()))
-              if time.time()>=end: break
+              remaining=int(end-time.time())
+              if remaining<30: break
               try:
-                  rc=refresh()
+                  rc=refresh(min(180,remaining))
               except subprocess.TimeoutExpired:
                   rc=1
               failures=failures+1 if rc else 0
