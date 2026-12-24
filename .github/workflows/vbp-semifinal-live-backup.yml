@@ -1,0 +1,109 @@
+name: VBP Week 16 bounded semifinal backup
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/vbp-semifinal-live-window.txt'
+      - '.github/workflows/vbp-semifinal-live-backup.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: vbp-week16-semifinal-discord
+  cancel-in-progress: false
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Authorize exact Week 16 launch
+        id: gate
+        env:
+          LAUNCH_MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          python3 - <<'PY'
+          import os, datetime as dt
+          from pathlib import Path
+          get=lambda s: dt.datetime.fromisoformat(s+'+00:00')
+          windows={
+              'THU': ('2026-12-25T01:17','2026-12-25T06:00'),
+              'FRI1':('2026-12-25T18:02','2026-12-25T23:32'),
+              'FRI2':('2026-12-25T23:32','2026-12-26T05:02'),
+              'FRI3':('2026-12-26T05:02','2026-12-26T06:00'),
+              'SAT1':('2026-12-26T21:32','2026-12-27T03:02'),
+              'SAT2':('2026-12-27T03:02','2026-12-27T06:00'),
+              'SUN1':('2026-12-27T18:02','2026-12-27T23:32'),
+              'SUN2':('2026-12-27T23:32','2026-12-28T05:02'),
+              'SUN3':('2026-12-28T05:02','2026-12-28T06:00'),
+              'MON': ('2026-12-29T01:17','2026-12-29T06:00'),
+          }
+          marker=Path('.github/vbp-semifinal-live-window.txt').read_text().strip()
+          msg=os.environ['LAUNCH_MESSAGE']
+          now=dt.datetime.now(dt.timezone.utc)
+          mode='skip'
+          if get('2026-12-24T00:00') <= now < get('2026-12-30T00:00'):
+              if marker=='IDLE' and msg=='Add bounded Week 16 semifinal backup workflow':
+                  mode='dry'
+              elif marker=='VERIFY' and msg=='VBP Week 16 backup verify once' and now<get('2026-12-25T00:00'):
+                  mode='once'
+              elif marker in windows and msg=='VBP Week 16 backup launch '+marker:
+                  begin,end=map(get,windows[marker])
+                  if begin-dt.timedelta(minutes=15)<=now<end:
+                      mode='loop'
+          print('BACKUP GATE',marker,mode,now.isoformat(),flush=True)
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              print('mode='+mode,file=f)
+              if mode=='loop':
+                  print('start='+str(int(begin.timestamp())),file=f)
+                  print('end='+str(int(end.timestamp())),file=f)
+          PY
+      - uses: actions/download-artifact@v4
+        if: steps.gate.outputs.mode != 'skip'
+        with:
+          name: vbp-week14-discord-state
+          run-id: '48114943840'
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/vbp-original-round16
+      - name: Run only the pinned semifinal publisher
+        if: steps.gate.outputs.mode != 'skip'
+        env:
+          DISCORD_WEBHOOK_REDRAFT_BRACKET_PLAYOFFS: ${{ secrets.DISCORD_WEBHOOK_REDRAFT_BRACKET_PLAYOFFS }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          VBP_ROUND16_STATE: ${{ runner.temp }}/vbp-original-round16/vbp-week14-discord-state.json
+          MODE: ${{ steps.gate.outputs.mode }}
+          START: ${{ steps.gate.outputs.start }}
+          END: ${{ steps.gate.outputs.end }}
+        run: |
+          python3 -u - <<'PY'
+          import os,time,subprocess,sys,datetime as dt
+          mode=os.environ['MODE']
+          env=dict(os.environ,VBP_SF_PUBLISH=str(mode!='dry').lower())
+          def refresh():
+              print('BACKUP REFRESH',dt.datetime.now(dt.timezone.utc).isoformat(),flush=True)
+              return subprocess.run(['python3','-B','scripts/refresh-discord-semifinals-week16.py'],env=env,timeout=180).returncode
+          if mode in ('dry','once'):
+              sys.exit(refresh())
+          assert mode=='loop'
+          start,end=int(os.environ['START']),int(os.environ['END'])
+          assert end-start<=330*60
+          # Begin at scheduled time; subsequent runs use absolute five-minute slots.
+          slot=max(start,int(time.time()))
+          failures=0
+          while slot<end:
+              time.sleep(max(0,slot-time.time()))
+              if time.time()>=end: break
+              try:
+                  rc=refresh()
+              except subprocess.TimeoutExpired:
+                  rc=1
+              failures=failures+1 if rc else 0
+              if failures>=3:
+                  sys.exit('Three consecutive failed refreshes; stopping backup')
+              # Avoid catch-up bursts if a previous refresh ran long.
+              slot=start+((int(time.time())-start)//300+1)*300
+          print('BACKUP WINDOW CLOSED',flush=True)
+          sys.exit(1 if failures else 0)
+          PY
