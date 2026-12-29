@@ -25,3 +25,5 @@ jobs:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           VBP_CONSTITUTION_LIVE: ${{ github.event.head_commit.message == 'Publish approved VBP constitution snapshots' }}
         run: python scripts/publish-vbp-constitution-snapshots.py
+
+# Exact source verification passed in 52612321850. Owner approved publishing the files and index.
