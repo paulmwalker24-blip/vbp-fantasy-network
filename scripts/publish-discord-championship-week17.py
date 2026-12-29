@@ -56,7 +56,8 @@ def run():
         require(name.lower() in t['name'].lower(),"Semifinal team mismatch")
         pg=v.d('/channels/'+sf+'/messages?limit=100')
         require(len(pg)<100,"Semifinal message listing incomplete")
-        matches=[p for p in pg if p.get('webhook_id')==v.webhook_id and p.get('content','').startswith(f'## #{pos} {name}\n') and p.get('content','').splitlines()[-1].endswith(f'· roster {pos}')]
+        owned=[v.owner(sf,p['id']) for p in pg if p['id']!=sf and p.get('webhook_id')==v.webhook_id]
+        matches=[p for p in owned if p.get('content','').startswith(f'## #{pos} {name}\n') and p.get('content','').splitlines()[-1].endswith(f'· roster {pos}')]
         require(len(matches)==1,"Missing/duplicate verified semifinal roster")
         p=v.owner(sf,matches[0]['id'])
         links=re.findall(r'\[View team in Sleeper\]\((https://sleeper\.com/leagues/\d+/team/\d+)\)',p['content'])
