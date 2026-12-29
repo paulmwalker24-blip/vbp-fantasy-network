@@ -51,7 +51,6 @@ $stack = @(
   [pscustomobject]@{ channel = "best-ball-union-testing"; guideKey = "bestball"; statusScript = "scripts/post-discord-bbu-status.ps1"; statusArgs = @{} },
   [pscustomobject]@{ channel = "chopped-testing"; guideKey = "chopped"; statusScript = "scripts/post-discord-format-status.ps1"; statusArgs = @{ FormatKey = "chopped" } },
   [pscustomobject]@{ channel = "co-manager-testing"; guideKey = "comanager"; statusScript = "scripts/post-discord-format-status.ps1"; statusArgs = @{ FormatKey = "comanager" } },
-  [pscustomobject]@{ channel = "dynasty-bracket-testing"; guideKey = "dynastybracket"; statusScript = "scripts/post-discord-dynasty-bracket-status.ps1"; statusArgs = @{} },
   [pscustomobject]@{ channel = "dynasty-testing"; guideKey = "dynasty"; statusScript = "scripts/post-discord-format-status.ps1"; statusArgs = @{ FormatKey = "dynasty" } },
   [pscustomobject]@{ channel = "keeper-testing"; guideKey = "keeper"; statusScript = "scripts/post-discord-format-status.ps1"; statusArgs = @{ FormatKey = "keeper" } },
   [pscustomobject]@{ channel = "pickem-testing"; guideKey = "pickem"; statusScript = "scripts/post-discord-format-status.ps1"; statusArgs = @{ FormatKey = "pickem" } },
