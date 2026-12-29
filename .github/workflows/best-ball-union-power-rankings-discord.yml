@@ -1,9 +1,6 @@
 name: Best Ball Union Discord Power Rankings
 
 on:
-  schedule:
-    - cron: "45 1 * * 2"
-      timezone: "America/Chicago"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -26,7 +23,8 @@ concurrency:
 
 jobs:
   power-rankings:
-    if: ${{ github.event_name == 'workflow_dispatch' || vars.DISCORD_BEST_BALL_UNION_POWER_RANKINGS_ENABLED == 'true' }}
+    # Retired December 29, 2026. Preserve historical implementation; never publish.
+    if: ${{ false }}
     runs-on: windows-latest
 
     steps:

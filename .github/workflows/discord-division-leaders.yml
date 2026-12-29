@@ -1,6 +1,12 @@
 name: Discord Division Leaders
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/post-discord-division-leaders.ps1'
+      - 'data/discord-division-leaders-config.json'
+      - '.github/workflows/discord-division-leaders.yml'
   schedule:
     - cron: "10 14 * * *"
       timezone: "America/Chicago"
@@ -26,7 +32,7 @@ concurrency:
 
 jobs:
   division-leaders:
-    if: ${{ github.event_name == 'workflow_dispatch' || vars.DISCORD_DIVISION_LEADERS_ENABLED == 'true' }}
+    if: ${{ github.event_name == 'push' || github.event_name == 'workflow_dispatch' || vars.DISCORD_DIVISION_LEADERS_ENABLED == 'true' }}
     runs-on: windows-latest
 
     steps:
@@ -44,7 +50,7 @@ jobs:
             "-NoProfile", "-ExecutionPolicy", "Bypass",
             "-File", ".\scripts\post-discord-division-leaders.ps1"
           )
-          if ("${{ github.event_name }}" -eq "workflow_dispatch" -and "${{ inputs.dry_run }}" -eq "true") {
+          if ("${{ github.event_name }}" -eq "push" -or ("${{ github.event_name }}" -eq "workflow_dispatch" -and "${{ inputs.dry_run }}" -eq "true")) {
             $args += "-DryRun"
           }
           if ("${{ inputs.force_refresh }}" -eq "true") {
@@ -53,7 +59,7 @@ jobs:
           powershell @args
 
       - name: Save the Discord message state
-        if: ${{ always() && (github.event_name != 'workflow_dispatch' || inputs.dry_run == false) }}
+        if: ${{ always() && github.event_name != 'push' && (github.event_name != 'workflow_dispatch' || inputs.dry_run == false) }}
         shell: pwsh
         run: |
           $statePath = "data/discord-division-leaders-state.json"

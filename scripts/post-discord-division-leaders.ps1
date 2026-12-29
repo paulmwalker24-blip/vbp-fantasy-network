@@ -210,8 +210,8 @@ $divisionNames = $config.divisionNames
 $expectedTeams = Get-IntValue $config.expectedTeamsPerDivision
 
 if ($channelId -notmatch '^\d+$') { throw "Division-leaders channelId must be numeric." }
-if ($leagueRecordIds.Count -ne 13 -or @($leagueRecordIds | Sort-Object -Unique).Count -ne 13) {
-  throw "Division-leaders config must contain thirteen unique BBU league IDs."
+if ($leagueRecordIds.Count -ne 15 -or @($leagueRecordIds | Sort-Object -Unique).Count -ne 15) {
+  throw "Division-leaders config must contain fifteen unique BBU league IDs."
 }
 if ($expectedTeams -ne 10) { throw "Division-leaders config must expect 10 teams per BBU division." }
 
@@ -352,7 +352,7 @@ if (-not $ForceRefresh -and $messageId -and (Get-StringValue $state.signature) -
 if ($DryRun) {
   $result = [pscustomobject]@{ action = "dry-run"; leaderCount = $activeLeaderCount; messageId = $messageId; leaders = @($leaderRows); payload = $payload }
   if ($PassThru) { $result } else {
-    Write-Host ("DRY RUN BBU division leaders: {0} active leader(s) across thirteen divisions." -f $activeLeaderCount)
+    Write-Host ("DRY RUN BBU division leaders: {0} active leader(s) across fifteen divisions." -f $activeLeaderCount)
     Write-Output ($payload | ConvertTo-Json -Depth 12)
   }
   exit 0
@@ -402,4 +402,4 @@ $result = [pscustomobject]@{
   payload = $payload
 }
 if ($PassThru) { $result }
-else { Write-Host ("Discord BBU division leaders {0}: {1} active leader(s) across thirteen divisions." -f $result.action, $activeLeaderCount) }
+else { Write-Host ("Discord BBU division leaders {0}: {1} active leader(s) across fifteen divisions." -f $result.action, $activeLeaderCount) }
