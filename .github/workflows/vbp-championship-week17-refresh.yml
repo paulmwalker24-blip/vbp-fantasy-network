@@ -1,0 +1,109 @@
+name: VBP Week 17 championship refresh
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/refresh-discord-championship-week17.py'
+      - '.github/workflows/vbp-championship-week17-refresh.yml'
+      - '.github/vbp-championship-week17-window.txt'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: vbp-week17-championship-discord
+  cancel-in-progress: false
+jobs:
+  championship:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Gate authorized fixed Week 17 windows
+        id: gate
+        env:
+          EVENT: ${{ github.event_name }}
+          MESSAGE: ${{ github.event.head_commit.message }}
+          DRY: ${{ inputs.dry_run }}
+        run: |
+          python3 - <<'PY'
+          import os,datetime as dt
+          from pathlib import Path
+          get=lambda s: dt.datetime.fromisoformat(s+'+00:00')
+          windows={
+            'THU':('2027-01-01T01:10','2027-01-01T06:00'),
+            'SAT1':('2027-01-02T21:25','2027-01-03T02:55'),
+            'SAT2':('2027-01-03T02:55','2027-01-03T06:00'),
+            'SUN1':('2027-01-03T17:55','2027-01-03T23:25'),
+            'SUN2':('2027-01-03T23:25','2027-01-04T04:55'),
+            'SUN3':('2027-01-04T04:55','2027-01-04T06:00'),
+            'MON':('2027-01-05T01:10','2027-01-05T06:00'),
+          }
+          now=dt.datetime.now(dt.timezone.utc)
+          marker=Path('.github/vbp-championship-week17-window.txt').read_text().strip()
+          event=os.environ['EVENT']
+          message=os.environ['MESSAGE']
+          mode='skip'
+          segment=next((key for key,(a,b) in windows.items() if get(a)<=now<get(b)),None)
+          final=get('2027-01-05T15:00')<=now<get('2027-01-08T00:00')
+          if event=='workflow_dispatch' and os.environ['DRY']=='true':
+              mode='dry'
+          elif event=='push' and message in ('Dry-run exact Week 17 championship refresh','Retest exact Week 17 championship refresh'):
+              mode='dry'
+          elif event=='schedule' and segment:
+              mode='loop'
+          elif event=='schedule' and final:
+              mode='once'
+          elif event=='push' and segment==marker and message=='VBP Week 17 championship launch '+marker:
+              mode='loop'
+          elif event=='push' and final and marker.startswith('FINAL-') and message=='VBP Week 17 championship reconcile '+marker:
+              mode='once'
+          elif event=='workflow_dispatch' and os.environ['DRY']=='false' and (segment or final):
+              mode='once'
+          print('GATE',mode,segment,now.isoformat(),flush=True)
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              print('mode='+mode,file=f)
+              if mode=='loop':
+                  begin,end=map(get,windows[segment])
+                  print('start='+str(int(begin.timestamp())),file=f)
+                  print('end='+str(int(end.timestamp())),file=f)
+          PY
+      - name: Verify and refresh the exact championship
+        if: steps.gate.outputs.mode != 'skip'
+        env:
+          DISCORD_WEBHOOK_REDRAFT_BRACKET_PLAYOFFS: ${{ secrets.DISCORD_WEBHOOK_REDRAFT_BRACKET_PLAYOFFS }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          MODE: ${{ steps.gate.outputs.mode }}
+          START: ${{ steps.gate.outputs.start }}
+          END: ${{ steps.gate.outputs.end }}
+        run: |
+          python3 -u - <<'PY'
+          import os,sys,time,subprocess,datetime as dt
+          mode=os.environ['MODE']
+          env=dict(os.environ,VBP_W17_PUBLISH=str(mode!='dry').lower())
+          def refresh(timeout=240):
+              print('W17 REFRESH',dt.datetime.now(dt.timezone.utc).isoformat(),flush=True)
+              return subprocess.run(['python3','-B','scripts/refresh-discord-championship-week17.py'],env=env,timeout=timeout).returncode
+          if mode in ('dry','once'): sys.exit(refresh())
+          assert mode=='loop'
+          begin,end=int(os.environ['START']),int(os.environ['END'])
+          assert 0<end-begin<=330*60
+          slot=max(begin,int(time.time()))
+          failures=0
+          while slot<end:
+              time.sleep(max(0,slot-time.time()))
+              remaining=int(end-time.time())
+              if remaining<30: break
+              try: rc=refresh(min(240,remaining))
+              except subprocess.TimeoutExpired: rc=1
+              failures=failures+1 if rc else 0
+              if failures>=3: sys.exit('Three consecutive failed refreshes; stop for recovery')
+              slot=begin+((int(time.time())-begin)//300+1)*300
+          print('W17 WINDOW CLOSED',flush=True)
+          sys.exit(1 if failures else 0)
+          PY
