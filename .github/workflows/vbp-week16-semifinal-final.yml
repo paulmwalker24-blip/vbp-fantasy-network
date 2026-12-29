@@ -1,0 +1,33 @@
+name: VBP Week 16 semifinal final scores
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/finalize-discord-week16-semifinals.py'
+      - '.github/workflows/vbp-week16-semifinal-final.yml'
+permissions:
+  contents: read
+concurrency:
+  group: vbp-week16-semifinal-discord
+  cancel-in-progress: false
+jobs:
+  closeout:
+    if: ${{ github.event.head_commit.message == 'Dry-run Week 16 semifinal final scores' || github.event.head_commit.message == 'Publish verified Week 16 semifinal final scores' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Verify exact one-time closeout window
+        run: |
+          now=$(date -u +%s)
+          begin=$(date -u -d '2026-12-29 21:40:00 UTC' +%s)
+          end=$(date -u -d '2026-12-30 00:00:00 UTC' +%s)
+          if (( now < begin || now >= end )); then exit 1; fi
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate and update only the two historical semifinals
+        env:
+          DISCORD_WEBHOOK_REDRAFT_BRACKET_PLAYOFFS: ${{ secrets.DISCORD_WEBHOOK_REDRAFT_BRACKET_PLAYOFFS }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          VBP_SF_FINAL_PUBLISH: ${{ github.event.head_commit.message == 'Publish verified Week 16 semifinal final scores' }}
+        run: python3 -B scripts/finalize-discord-week16-semifinals.py
