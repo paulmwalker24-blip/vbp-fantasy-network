@@ -6,8 +6,7 @@ on:
       - main
     paths:
       - ".github/workflows/discord-testing-channel-stack.yml"
-  schedule:
-    - cron: "0 */6 * * *"
+  # Legacy text-channel opening boards paused during forum migration.
   workflow_dispatch:
     inputs:
       channels:
