@@ -1,0 +1,51 @@
+name: VBP current server read-only audit
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/vbp-server-readonly-audit.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: ${{ github.event.head_commit.message == 'Audit VBP server read-only' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Bound this one-time audit
+        run: |
+          now=$(date -u +%s)
+          end=$(date -u -d '2026-12-29 19:34:00 UTC' +%s)
+          if (( now >= end )); then exit 1; fi
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Audit only previously documented destinations
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_WEBHOOK_BBU_HIGH_SCORER: ${{ secrets.DISCORD_WEBHOOK_BBU_HIGH_SCORER }}
+          DISCORD_WEBHOOK_BEST_BALL_UNION_POWER_RANKINGS: ${{ secrets.DISCORD_WEBHOOK_BEST_BALL_UNION_POWER_RANKINGS }}
+          DISCORD_WEBHOOK_DIVISION_LEADERS: ${{ secrets.DISCORD_WEBHOOK_DIVISION_LEADERS }}
+          DISCORD_WEBHOOK_DRAFT_APEX: ${{ secrets.DISCORD_WEBHOOK_DRAFT_APEX }}
+          DISCORD_WEBHOOK_DRAFT_DOMINION: ${{ secrets.DISCORD_WEBHOOK_DRAFT_DOMINION }}
+          DISCORD_WEBHOOK_DRAFT_IRON: ${{ secrets.DISCORD_WEBHOOK_DRAFT_IRON }}
+          DISCORD_WEBHOOK_DRAFT_TITAN: ${{ secrets.DISCORD_WEBHOOK_DRAFT_TITAN }}
+          DISCORD_WEBHOOK_DRAFT_VANGUARD: ${{ secrets.DISCORD_WEBHOOK_DRAFT_VANGUARD }}
+          DISCORD_WEBHOOK_DRAFT_PULSE: ${{ secrets.DISCORD_WEBHOOK_DRAFT_PULSE }}
+          DISCORD_WEBHOOK_32_TEAM_REDRAFT_TESTING: ${{ secrets.DISCORD_WEBHOOK_32_TEAM_REDRAFT_TESTING }}
+          DISCORD_WEBHOOK_BEST_BALL_GAUNTLET_TESTING: ${{ secrets.DISCORD_WEBHOOK_BEST_BALL_GAUNTLET_TESTING }}
+          DISCORD_WEBHOOK_BEST_BALL_UNION_TESTING: ${{ secrets.DISCORD_WEBHOOK_BEST_BALL_UNION_TESTING }}
+          DISCORD_WEBHOOK_CHOPPED_TESTING: ${{ secrets.DISCORD_WEBHOOK_CHOPPED_TESTING }}
+          DISCORD_WEBHOOK_CO_MANAGER_TESTING: ${{ secrets.DISCORD_WEBHOOK_CO_MANAGER_TESTING }}
+          DISCORD_WEBHOOK_DYNASTY_BRACKET_TESTING: ${{ secrets.DISCORD_WEBHOOK_DYNASTY_BRACKET_TESTING }}
+          DISCORD_WEBHOOK_DYNASTY_TESTING: ${{ secrets.DISCORD_WEBHOOK_DYNASTY_TESTING }}
+          DISCORD_WEBHOOK_KEEPER_TESTING: ${{ secrets.DISCORD_WEBHOOK_KEEPER_TESTING }}
+          DISCORD_WEBHOOK_PICKEM_TESTING: ${{ secrets.DISCORD_WEBHOOK_PICKEM_TESTING }}
+          DISCORD_WEBHOOK_REDRAFT_BRACKET_TESTING: ${{ secrets.DISCORD_WEBHOOK_REDRAFT_BRACKET_TESTING }}
+          DISCORD_WEBHOOK_REDRAFT_TESTING: ${{ secrets.DISCORD_WEBHOOK_REDRAFT_TESTING }}
+          DISCORD_WEBHOOK_SACRIFICE_TESTING: ${{ secrets.DISCORD_WEBHOOK_SACRIFICE_TESTING }}
+          DISCORD_WEBHOOK_TRADE_TRACKER: ${{ secrets.DISCORD_WEBHOOK_TRADE_TRACKER }}
+          DISCORD_WEBHOOK_WAIVER_TRACKER: ${{ secrets.DISCORD_WEBHOOK_WAIVER_TRACKER }}
+          DISCORD_WEBHOOK_REDRAFT_BRACKET_POWER_RANKINGS: ${{ secrets.DISCORD_WEBHOOK_REDRAFT_BRACKET_POWER_RANKINGS }}
+          DISCORD_WEBHOOK_REDRAFT_BRACKET_STANDINGS: ${{ secrets.DISCORD_WEBHOOK_REDRAFT_BRACKET_STANDINGS }}
+          DISCORD_WEBHOOK_REDRAFT_BRACKET_PLAYOFFS: ${{ secrets.DISCORD_WEBHOOK_REDRAFT_BRACKET_PLAYOFFS }}
+        run: python3 -B scripts/audit-vbp-server-readonly.py
