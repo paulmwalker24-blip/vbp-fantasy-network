@@ -47,10 +47,11 @@ def run():
         intro=v.owner(tid,tid)
         req(intro["content"].splitlines()[-1]=="-# "+marker,"semifinal marker mismatch")
         page=v.d("/channels/"+tid+"/messages?limit=100");req(len(page)<100,"incomplete message list")
+        owned=[v.owner(tid,x["id"]) for x in page if x.get("webhook_id")==v.webhook_id and x["id"]!=tid]
         old=[intro];body=[];scores=[]
         for pos,name,lid,rid,oid,score in ts:
             meta,m=data[pos]
-            exact=[x for x in page if x.get("webhook_id")==v.webhook_id and x["id"]!=tid and x.get("content","").splitlines()[-1:]==[f"-# {marker} · roster {pos}"]]
+            exact=[x for x in owned if x.get("content","").splitlines()[-1:]==[f"-# {marker} · roster {pos}"]]
             req(len(exact)==1,"missing or duplicate existing roster message")
             prev=v.owner(tid,exact[0]["id"]);old.append(prev)
             lines=prev["content"].splitlines()
