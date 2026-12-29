@@ -1,9 +1,8 @@
 name: Discord Draft Round Updates
 
 on:
-  schedule:
-    # Lightweight watchdog. The active updater chain supplies the five-minute checks.
-    - cron: "7/15 * * * *"
+  # Offseason: scheduled watchdog paused; retain manual dispatch, all webhooks, state and scripts.
+  # Restore the 7/15 cron and the guarded chain conditions only when 2027 drafts are ready.
   workflow_dispatch:
     inputs:
       league_record_ids:
@@ -106,7 +105,7 @@ jobs:
           }
 
   update:
-    if: ${{ github.event_name == 'workflow_dispatch' && (vars.DISCORD_DRAFT_ROUND_UPDATES_ENABLED == 'true' || inputs.continue_chain != true) }}
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.continue_chain != true }}
     runs-on: windows-latest
     concurrency:
       group: discord-draft-round-updates
@@ -203,7 +202,7 @@ jobs:
           git push
 
       - name: Queue next draft check
-        if: ${{ always() && github.event_name == 'workflow_dispatch' && inputs.continue_chain == true && vars.DISCORD_DRAFT_ROUND_UPDATES_ENABLED == 'true' && steps.draft_pulse.outputs.all_drafts_complete != 'true' }}
+        if: ${{ false && always() && github.event_name == 'workflow_dispatch' && inputs.continue_chain == true && vars.DISCORD_DRAFT_ROUND_UPDATES_ENABLED == 'true' && steps.draft_pulse.outputs.all_drafts_complete != 'true' }}
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
