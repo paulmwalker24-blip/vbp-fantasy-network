@@ -1,0 +1,27 @@
+name: VBP constitution snapshot installation (one time)
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/vbp-constitution-snapshot-install.yml'
+      - 'scripts/publish-vbp-constitution-snapshots.py'
+permissions:
+  contents: read
+concurrency:
+  group: vbp-constitution-snapshot-install
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    if: ${{ github.event.head_commit.message == 'Validate VBP constitution snapshot installation' || github.event.head_commit.message == 'Publish approved VBP constitution snapshots' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify PDF extractor
+        run: |
+          command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils)
+          command -v google-chrome || command -v chromium
+      - name: Verify exact constitution sources and existing forum targets
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          VBP_CONSTITUTION_LIVE: ${{ github.event.head_commit.message == 'Publish approved VBP constitution snapshots' }}
+        run: python scripts/publish-vbp-constitution-snapshots.py
